@@ -227,17 +227,10 @@ button { color: inherit; }
 .book-cover-large .cover-author { font-size: calc(13px * var(--font-scale)); }
 .book-cover-large .cover-soon { font-size: calc(13px * var(--font-scale)); }
 
-/* Marquee */
 .hero-word { display: inline-block; }
 .hero-float { position: relative; z-index: 1; }
 .card-cover-motion { position: relative; transform-origin: 50% 100%; }
 .heart-icon { display: grid; place-items: center; }
-.marquee-band { position: relative; z-index: 1; overflow: hidden; padding: 18px 0; border-block: 1px solid rgba(232,207,149,.3); background: #1A120B; color: #E8CF95; }
-.marquee { overflow: hidden; }
-.marquee-track { display: flex; width: max-content; will-change: transform; }
-.marquee-group { display: flex; flex: 0 0 auto; }
-.marquee-item { display: inline-flex; align-items: center; gap: 30px; padding-right: 30px; font-family: var(--font-engraved-stack); font-size: calc(clamp(17px, 1.7vw, 22px) * var(--font-scale)); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
-.marquee-star { color: #C99A4B; font-size: .8em; }
 
 /* Bookcase: the grid is the back panel, every card stands on a plank that joins its neighbours */
 /* Shelves only: each row of books stands on its own plank; there is no cabinet around them. */
@@ -679,8 +672,6 @@ button { color: inherit; }
   .rating-float > strong { font-size: calc(22px * var(--font-scale)); }
   .new-badge { left: 0; top: 10px; padding: 11px 15px; font-size: calc(11px * var(--font-scale)); }
   .scroll-cue { display: none; }
-  .marquee-band { padding: 14px 0; }
-  .marquee-item { gap: 20px; padding-right: 20px; }
   .hero-orb-peach { width: 200px; height: 200px; left: -110px; }
   .weekly-section { min-height: 0; }
   .weekly-section::before { inset: 10px; }

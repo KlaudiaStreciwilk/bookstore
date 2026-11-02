@@ -1,7 +1,6 @@
 import { CatalogProvider } from '@/components/catalog/catalog-provider'
 import { CatalogSection } from '@/components/catalog/catalog-section'
 import { HeroSection } from '@/components/hero-section'
-import { MarqueeBand } from '@/components/marquee-band'
 import { MonthlyPicksSection } from '@/components/monthly-picks-section'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
@@ -17,7 +16,6 @@ export default async function Page() {
       <CatalogProvider books={books}>
         <SiteHeader user={user} />
         <HeroSection featuredBook={featuredBook} />
-        <MarqueeBand />
         <MonthlyPicksSection picks={monthlyPicks} />
         <WeeklyBookSection chapters={weeklyBook?.chapters ?? []} />
         <CatalogSection genres={genres} />
