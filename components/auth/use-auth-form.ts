@@ -53,5 +53,11 @@ export function useAuthForm<Values extends Record<string, unknown>>({ initialVal
     })
   }
 
-  return { values, errors, pending, result, formRef, setValue, handleSubmit }
+  function reset() {
+    setValues(initialValues)
+    setErrors({})
+    setAttempted(false)
+  }
+
+  return { values, errors, pending, result, formRef, setValue, handleSubmit, reset }
 }

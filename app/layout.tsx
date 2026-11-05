@@ -5,7 +5,9 @@ import { FavoritesProvider } from '@/components/favorites-provider'
 import { getCurrentUser } from '@/lib/auth/session'
 import { MotionProvider } from '@/components/motion/motion-provider'
 import { FontSizeControls } from '@/components/font-size-controls'
+import { ToastProvider } from '@/components/toast-provider'
 import { fontScaleInitScript } from '@/lib/font-scale'
+import { getFavoriteIds } from '@/lib/panel/data'
 import { themeInitScript } from '@/lib/theme'
 import './globals.css'
 
@@ -53,6 +55,7 @@ export default async function RootLayout({
   modal: React.ReactNode
 }>) {
   const user = await getCurrentUser()
+  const favorites = user ? await getFavoriteIds(user.id) : []
 
   return (
     <html lang="pl" suppressHydrationWarning>
@@ -61,10 +64,12 @@ export default async function RootLayout({
       </head>
       <body className={`antialiased ${display.variable} ${body.variable} ${engraved.variable}`}>
         <MotionProvider>
-          <FavoritesProvider enabled={Boolean(user)}>
-            {children}
-            {modal}
-          </FavoritesProvider>
+          <ToastProvider>
+            <FavoritesProvider enabled={Boolean(user)} initialFavorites={favorites}>
+              {children}
+              {modal}
+            </FavoritesProvider>
+          </ToastProvider>
         </MotionProvider>
         <FontSizeControls />
         {process.env.NODE_ENV === 'production' && <Analytics />}

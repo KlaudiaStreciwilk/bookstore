@@ -11,6 +11,10 @@ export async function getBookBySlug(slug: string): Promise<Book | undefined> {
   return books.find((book) => book.slug === slug)
 }
 
+export async function getBookById(id: string): Promise<Book | undefined> {
+  return books.find((book) => book.id === id)
+}
+
 export async function getGenres(): Promise<string[]> {
   return genres
 }

@@ -7,10 +7,10 @@ type FavoritesContextValue = ReturnType<typeof useFavorites>
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null)
 
-// One favorites state for the whole app, so the catalog, the header counter and the
+// One favorites state for the whole app, so the catalog, the header counter, the panel and the
 // opened-book modal (rendered outside the catalog) always agree. Disabled for guests.
-export function FavoritesProvider({ enabled, children }: { enabled: boolean; children: ReactNode }) {
-  const favorites = useFavorites(enabled)
+export function FavoritesProvider({ enabled, initialFavorites, children }: { enabled: boolean; initialFavorites: string[]; children: ReactNode }) {
+  const favorites = useFavorites(enabled, initialFavorites)
   return <FavoritesContext.Provider value={favorites}>{children}</FavoritesContext.Provider>
 }
 

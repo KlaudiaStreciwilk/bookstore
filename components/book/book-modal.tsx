@@ -1,18 +1,19 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import { X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { BookViewer } from '@/components/book/book-viewer'
 import { clearBookOrigin, getBookOrigin } from '@/lib/book-origin'
+import type { RatingStats } from '@/lib/panel/types'
 import type { Book } from '@/lib/types'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 // Dialog shown when a book is opened from the home page (intercepted /ksiazka/[slug] route).
 // Closing animates the book back into its card, then goes back in history.
-export function BookModal({ book }: { book: Book }) {
+export function BookModal({ book, stats, social }: { book: Book; stats?: RatingStats; social?: ReactNode }) {
   const router = useRouter()
   const [origin] = useState(() => getBookOrigin(book.slug))
   const [closing, setClosing] = useState(false)
@@ -69,7 +70,7 @@ export function BookModal({ book }: { book: Book }) {
       <motion.button ref={closeRef} className="book-modal-close" type="button" aria-label="Zamknij książkę" onClick={requestClose} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: closing ? 0 : 1, scale: closing ? 0.8 : 1 }} transition={{ delay: closing ? 0 : 0.5 }}>
         <X aria-hidden="true" />
       </motion.button>
-      <BookViewer book={book} origin={origin?.rect} closeRequested={closing} onCloseComplete={handleCloseComplete} />
+      <BookViewer book={book} origin={origin?.rect} closeRequested={closing} onCloseComplete={handleCloseComplete} stats={stats} social={social} />
     </div>
   )
 }

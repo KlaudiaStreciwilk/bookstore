@@ -3,6 +3,12 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    serverActions: {
+      // Avatars may have up to 2 MB, plus some room for the form encoding.
+      bodySizeLimit: '3mb',
+    },
+  },
   async headers() {
     return [
       {

@@ -1,6 +1,23 @@
 export type User = {
+  id: string
   name: string
   email: string
+  avatarUrl: string | null
+}
+
+export type NewPasswordValues = {
+  password: string
+  confirmPassword: string
+}
+
+export type ChangePasswordValues = {
+  currentPassword: string
+  newPassword: string
+  confirmPassword: string
+}
+
+export type ProfileValues = {
+  displayName: string
 }
 
 export type FieldErrors<Field extends string> = Partial<Record<Field, string>>

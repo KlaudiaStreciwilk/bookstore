@@ -1,11 +1,13 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Heart } from 'lucide-react'
 import { useAnimate, useReducedMotion } from 'motion/react'
 import { BookCover } from '@/components/catalog/book-cover'
 import { useSharedFavorites } from '@/components/favorites-provider'
 import { Rating } from '@/components/rating'
+import { votesLabel } from '@/lib/panel/format'
+import type { RatingStats } from '@/lib/panel/types'
 import type { Book } from '@/lib/types'
 
 /** Must match the CSS transition of `.book-spread` / `.book-leaf`. */
@@ -22,15 +24,22 @@ type BookViewerProps = {
   origin?: DOMRect
   closeRequested?: boolean
   onCloseComplete?: () => void
+  /** Readers' votes; without it the catalog's own score is shown. */
+  stats?: RatingStats
+  /** Extra controls under the favorite button (rating, shelf, link to reviews). */
+  social?: ReactNode
 }
 
-function BookDetails({ book }: { book: Book }) {
+function BookDetails({ book, stats }: { book: Book; stats?: RatingStats }) {
   return (
     <div className="book-details">
       <p className="book-details-genre">{book.genre}</p>
       <h2 className="book-details-title">{book.title}</h2>
       <p className="book-details-author">{book.author}</p>
-      <p className="book-details-meta"><Rating value={book.rating} /><span>·</span>{book.year}</p>
+      <p className="book-details-meta">
+        {!stats ? <Rating value={book.rating} /> : stats.votes > 0 ? <><Rating value={stats.average} /><span>({votesLabel(stats.votes)})</span></> : <span>Brak ocen</span>}
+        <span>·</span>{book.year}
+      </p>
       <p className="book-details-description">{book.longDescription}</p>
     </div>
   )
@@ -38,7 +47,7 @@ function BookDetails({ book }: { book: Book }) {
 
 // A book that flies in, opens its cover in 3D and shows its "inside" on two pages
 // (one scrollable page on phones). Open/close are CSS transitions driven by `data-state`.
-export function BookViewer({ book, origin, closeRequested = false, onCloseComplete }: BookViewerProps) {
+export function BookViewer({ book, origin, closeRequested = false, onCloseComplete, stats, social }: BookViewerProps) {
   const reduceMotion = useReducedMotion()
   const { favoritesEnabled, isFavorite, toggleFavorite } = useSharedFavorites()
   const [flyerRef, animate] = useAnimate<HTMLDivElement>()
@@ -103,7 +112,7 @@ export function BookViewer({ book, origin, closeRequested = false, onCloseComple
       <div className="book-flyer" ref={flyerRef}>
         <div className="book-spread">
           <div className="book-sheet book-sheet-right">
-            <div className="book-mobile-details"><BookDetails book={book} /></div>
+            <div className="book-mobile-details"><BookDetails book={book} stats={stats} /></div>
             <figure className="book-quote">
               <blockquote>„{book.quote}”</blockquote>
               {book.quotePage && <figcaption>— str. {book.quotePage} —</figcaption>}
@@ -114,12 +123,13 @@ export function BookViewer({ book, origin, closeRequested = false, onCloseComple
                 {favorite ? 'W ulubionych' : 'Dodaj do ulubionych'}
               </button>
             )}
+            {social}
           </div>
           {/* Loose pages that riffle over after the cover opens; purely decorative. */}
           {PAGES.map((index) => <span key={index} className="book-flip-page" style={{ '--page': index } as CSSProperties} aria-hidden="true" />)}
           <div className="book-leaf" ref={leafRef}>
             <div className="book-leaf-front" aria-hidden={state === 'open'}><BookCover book={book} /></div>
-            <div className="book-leaf-back book-sheet"><BookDetails book={book} /></div>
+            <div className="book-leaf-back book-sheet"><BookDetails book={book} stats={stats} /></div>
           </div>
         </div>
       </div>

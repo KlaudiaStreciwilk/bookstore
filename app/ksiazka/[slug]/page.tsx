@@ -2,10 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
+import { BookCommunity } from '@/components/book/book-community'
 import { BookViewer } from '@/components/book/book-viewer'
 import { SiteHeader } from '@/components/site-header'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getBookBySlug, getBooks } from '@/lib/data'
+import { getBookRatingStats } from '@/lib/panel/data'
+import { isSupabaseConfigured } from '@/lib/supabase/config'
 
 type BookPageProps = { params: Promise<{ slug: string }> }
 
@@ -24,12 +27,14 @@ export default async function BookPage({ params }: BookPageProps) {
   const { slug } = await params
   const [book, user] = await Promise.all([getBookBySlug(slug), getCurrentUser()])
   if (!book) notFound()
+  const stats = isSupabaseConfigured ? await getBookRatingStats(book.id) : undefined
 
   return (
     <div id="top" className="book-page-layout">
       <SiteHeader user={user} />
       <main className="book-page-main page-shell">
-        <BookViewer book={book} />
+        <BookViewer book={book} stats={stats} />
+        {isSupabaseConfigured && <BookCommunity book={book} user={user} />}
         <Link className="book-page-back" href="/#katalog"><ArrowLeft aria-hidden="true" /> Wróć do katalogu</Link>
       </main>
     </div>

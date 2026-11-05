@@ -1,6 +1,10 @@
 import { notFound } from 'next/navigation'
+import { BookQuickActions } from '@/components/book/book-community'
 import { BookModal } from '@/components/book/book-modal'
+import { getCurrentUser } from '@/lib/auth/session'
 import { getBookBySlug, getBooks } from '@/lib/data'
+import { getBookRatingStats, getBookState } from '@/lib/panel/data'
+import { isSupabaseConfigured } from '@/lib/supabase/config'
 
 // Intercepts /ksiazka/[slug] during in-app navigation and shows the book over the current page.
 export async function generateStaticParams() {
@@ -12,5 +16,9 @@ export default async function BookModalPage({ params }: { params: Promise<{ slug
   const { slug } = await params
   const book = await getBookBySlug(slug)
   if (!book) notFound()
-  return <BookModal book={book} />
+  if (!isSupabaseConfigured) return <BookModal book={book} />
+
+  const user = await getCurrentUser()
+  const [stats, state] = await Promise.all([getBookRatingStats(book.id), user ? getBookState(user.id, book.id) : null])
+  return <BookModal book={book} stats={stats} social={<BookQuickActions book={book} rating={state?.rating ?? null} status={state?.status ?? null} signedIn={Boolean(user)} />} />
 }

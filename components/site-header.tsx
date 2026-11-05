@@ -33,7 +33,7 @@ export function SiteHeader({ user }: { user: User | null }) {
               <a className="nav-link" href="/">Odkrywaj</a>
               <a className="nav-link" href="/#katalog">Przeglądaj katalog</a>
               <a className="nav-link" href="/#ulubiency">Książki miesiąca</a>
-              {user && <a className="nav-link nav-favorites" href="/#katalog">Ulubione</a>}
+              {user && <Link className="nav-link nav-favorites" href="/panel/ulubione">Ulubione</Link>}
             </>
           )}
         </nav>

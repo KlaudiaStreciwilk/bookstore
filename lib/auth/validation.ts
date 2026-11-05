@@ -1,4 +1,4 @@
-import type { FieldErrors, ResetPasswordValues, SignInValues, SignUpValues } from '@/lib/auth/types'
+import type { ChangePasswordValues, FieldErrors, NewPasswordValues, ProfileValues, ResetPasswordValues, SignInValues, SignUpValues } from '@/lib/auth/types'
 
 // Pure validators shared by the forms (instant feedback) and the server actions (trust boundary).
 // Errors are returned in field order, so the first key is the first invalid field.
@@ -9,6 +9,18 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function emailError(email: string) {
   if (!email.trim()) return 'Podaj adres e-mail'
   if (!EMAIL_PATTERN.test(email.trim())) return 'Podaj poprawny adres e-mail'
+}
+
+function displayNameError(displayName: string) {
+  const name = displayName.trim()
+  if (!name) return 'Podaj nazwę wyświetlaną'
+  if (name.length < 2) return 'Nazwa musi mieć co najmniej 2 znaki'
+  if (name.length > 40) return 'Nazwa może mieć najwyżej 40 znaków'
+}
+
+function newPasswordError(password: string) {
+  if (!password) return 'Wpisz hasło'
+  if (password.length < MIN_PASSWORD_LENGTH) return `Hasło musi mieć co najmniej ${MIN_PASSWORD_LENGTH} znaków`
 }
 
 export function hasErrors(errors: FieldErrors<string>) {
@@ -27,11 +39,10 @@ export function validateSignIn(values: SignInValues) {
 }
 
 export function validateSignUp(values: SignUpValues) {
-  const name = values.displayName.trim()
   return compact<keyof SignUpValues>({
-    displayName: !name ? 'Podaj nazwę wyświetlaną' : name.length < 2 ? 'Nazwa musi mieć co najmniej 2 znaki' : name.length > 40 ? 'Nazwa może mieć najwyżej 40 znaków' : undefined,
+    displayName: displayNameError(values.displayName),
     email: emailError(values.email),
-    password: !values.password ? 'Wpisz hasło' : values.password.length < MIN_PASSWORD_LENGTH ? `Hasło musi mieć co najmniej ${MIN_PASSWORD_LENGTH} znaków` : undefined,
+    password: newPasswordError(values.password),
     confirmPassword: !values.confirmPassword ? 'Powtórz hasło' : values.confirmPassword !== values.password ? 'Hasła nie są takie same' : undefined,
     acceptTerms: values.acceptTerms ? undefined : 'Zaakceptuj regulamin, aby założyć konto',
   })
@@ -40,5 +51,26 @@ export function validateSignUp(values: SignUpValues) {
 export function validateResetPassword(values: ResetPasswordValues) {
   return compact<keyof ResetPasswordValues>({
     email: emailError(values.email),
+  })
+}
+
+export function validateNewPassword(values: NewPasswordValues) {
+  return compact<keyof NewPasswordValues>({
+    password: newPasswordError(values.password),
+    confirmPassword: !values.confirmPassword ? 'Powtórz hasło' : values.confirmPassword !== values.password ? 'Hasła nie są takie same' : undefined,
+  })
+}
+
+export function validateChangePassword(values: ChangePasswordValues) {
+  return compact<keyof ChangePasswordValues>({
+    currentPassword: values.currentPassword ? undefined : 'Podaj obecne hasło',
+    newPassword: newPasswordError(values.newPassword),
+    confirmPassword: !values.confirmPassword ? 'Powtórz nowe hasło' : values.confirmPassword !== values.newPassword ? 'Hasła nie są takie same' : undefined,
+  })
+}
+
+export function validateProfile(values: ProfileValues) {
+  return compact<keyof ProfileValues>({
+    displayName: displayNameError(values.displayName),
   })
 }
