@@ -21,6 +21,8 @@ function displayNameError(displayName: string) {
 function newPasswordError(password: string) {
   if (!password) return 'Wpisz hasło'
   if (password.length < MIN_PASSWORD_LENGTH) return `Hasło musi mieć co najmniej ${MIN_PASSWORD_LENGTH} znaków`
+  // Same rule as Supabase `password_requirements = "letters_digits"`.
+  if (!/[a-zA-Z]/.test(password) || !/\d/.test(password)) return 'Hasło musi zawierać litery (a–z) i cyfry'
 }
 
 export function hasErrors(errors: FieldErrors<string>) {

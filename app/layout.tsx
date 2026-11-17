@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import { Cinzel, Cormorant_Garamond, Lora } from 'next/font/google'
 import { FavoritesProvider } from '@/components/favorites-provider'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -54,13 +55,15 @@ export default async function RootLayout({
   /** Parallel route slot: the opened book shown over the current page. */
   modal: React.ReactNode
 }>) {
+  // Set by proxy.ts: the inline theme script must carry it to pass the Content Security Policy.
+  const nonce = (await headers()).get('x-nonce') ?? undefined
   const user = await getCurrentUser()
   const favorites = user ? await getFavoriteIds(user.id) : []
 
   return (
     <html lang="pl" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript + fontScaleInitScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript + fontScaleInitScript }} />
       </head>
       <body className={`antialiased ${display.variable} ${body.variable} ${engraved.variable}`}>
         <MotionProvider>

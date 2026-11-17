@@ -1,8 +1,13 @@
 import type { NextRequest } from 'next/server'
+import { buildCsp, createNonce } from '@/lib/security/csp'
 import { updateSession } from '@/lib/supabase/proxy'
 
-export function proxy(request: NextRequest) {
-  return updateSession(request)
+export async function proxy(request: NextRequest) {
+  const nonce = createNonce()
+  const csp = buildCsp(nonce)
+  const response = await updateSession(request, { 'x-nonce': nonce, 'content-security-policy': csp })
+  response.headers.set('Content-Security-Policy', csp)
+  return response
 }
 
 export const config = {

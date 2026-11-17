@@ -13,7 +13,11 @@ const NOT_CONFIGURED = { status: 'info', message: 'Logowanie nie jest jeszcze sk
 const GENERIC_ERROR = 'Coś poszło nie tak. Spróbuj ponownie za chwilę.'
 const RATE_LIMITED = 'Zbyt wiele prób. Spróbuj ponownie za kilka minut.'
 
+// Links in e-mails point here. In production SITE_URL fixes it (https://…), so request headers
+// cannot steer it; locally the request's own origin is used. Supabase also only redirects to
+// addresses on its allow-list (`additional_redirect_urls`).
 async function siteOrigin() {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '')
   const requestHeaders = await headers()
   return requestHeaders.get('origin') ?? `http://${requestHeaders.get('host')}`
 }

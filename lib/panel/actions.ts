@@ -206,22 +206,29 @@ export async function changePassword(values: ChangePasswordValues): Promise<Auth
   if (hasErrors(fieldErrors)) return { status: 'error', fieldErrors }
   const auth = await session()
   if (!auth) return LOGIN_REQUIRED
-  const { user, supabase } = auth
+  const { user } = auth
 
-  // Checked with a throwaway client, so the visitor's own session stays untouched.
+  // Checked with a throwaway client, so the visitor's own session stays untouched. That fresh
+  // login also changes the password, which `secure_password_change` (recent login) requires.
   const verifier = createPlainClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false } })
   const { error: wrongPassword } = await verifier.auth.signInWithPassword({ email: user.email, password: values.currentPassword })
   if (wrongPassword) {
     if (wrongPassword.status === 429) return { status: 'error', message: 'Zbyt wiele prób. Spróbuj ponownie za kilka minut.' }
     return { status: 'error', fieldErrors: { currentPassword: 'Obecne hasło jest nieprawidłowe' } }
   }
-  await verifier.auth.signOut({ scope: 'local' })
 
-  const { error } = await supabase.auth.updateUser({ password: values.newPassword })
+  const { error } = await verifier.auth.updateUser({ password: values.newPassword })
+  await verifier.auth.signOut({ scope: 'local' })
   if (error) {
     if (error.code === 'same_password') return { status: 'error', fieldErrors: { newPassword: 'Nowe hasło musi różnić się od obecnego' } }
     if (error.code === 'weak_password') return { status: 'error', fieldErrors: { newPassword: 'To hasło jest zbyt słabe. Wybierz trudniejsze.' } }
     return { status: 'error', message: SAVE_ERROR }
   }
+ // Supabase ends the account's other sessions after a password change, including the one in
+  // this browser. Signing in again with the new password stores a fresh session in the cookies,
+  // so the next action (e.g. avatar upload) is still authorised.
+  const supabase = await createClient()
+  await supabase.auth.signInWithPassword({ email: user.email, password: values.newPassword })
+  refresh()
   return { status: 'success', message: 'Hasło zostało zmienione' }
 }

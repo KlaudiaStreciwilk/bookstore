@@ -7,11 +7,17 @@ const GUEST_ONLY_PATHS = ['/logowanie', '/rejestracja']
 
 // Refreshes the session cookie on every request and does the quick redirects.
 // This is only the first check: pages and actions verify the user again on the server.
-export async function updateSession(request: NextRequest) {
+export async function updateSession(request: NextRequest, extraRequestHeaders: Record<string, string> = {}) {
   const { pathname, search, searchParams } = request.nextUrl
   const isPanel = pathname === '/panel' || pathname.startsWith('/panel/')
   const hasSessionCookie = request.cookies.getAll().some(({ name }) => name.startsWith('sb-'))
-  let response = NextResponse.next({ request })
+  // Built after any cookie refresh, so the page sees both the new session and the CSP nonce.
+  const next = () => {
+    const headers = new Headers(request.headers)
+    Object.entries(extraRequestHeaders).forEach(([key, value]) => headers.set(key, value))
+    return NextResponse.next({ request: { headers } })
+  }
+  let response = next()
 
   let isLoggedIn = false
   if (isSupabaseConfigured && hasSessionCookie) {
@@ -20,7 +26,7 @@ export async function updateSession(request: NextRequest) {
         getAll: () => request.cookies.getAll(),
         setAll(cookiesToSet, headers) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
-          response = NextResponse.next({ request })
+          response = next()
           cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
           Object.entries(headers ?? {}).forEach(([key, value]) => response.headers.set(key, value))
         },
