@@ -4,7 +4,22 @@ import type { ChangePasswordValues, FieldErrors, NewPasswordValues, ProfileValue
 // Errors are returned in field order, so the first key is the first invalid field.
 
 export const MIN_PASSWORD_LENGTH = 8
+// Caps every auth field. 254 is the RFC 5321 limit for an e-mail address and is a sane upper
+// bound for a name or password too; it stops oversized payloads from reaching the validators.
+export const MAX_INPUT_LENGTH = 254
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Server Actions are public HTTP endpoints and can be called with any payload, not only the
+// form's. The field validators below assume strings, so reject anything of the wrong shape or
+// size first (A09: type and length checks at the trust boundary).
+export function isSafeAuthInput(values: unknown): values is Record<string, unknown> {
+  if (typeof values !== 'object' || values === null) return false
+  return Object.entries(values).every(([key, value]) =>
+    key === 'acceptTerms'
+      ? typeof value === 'boolean'
+      : typeof value === 'string' && value.length <= MAX_INPUT_LENGTH,
+  )
+}
 
 function emailError(email: string) {
   if (!email.trim()) return 'Podaj adres e-mail'

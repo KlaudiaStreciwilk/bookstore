@@ -5,12 +5,13 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { safeNextPath } from '@/lib/auth/redirect'
 import type { AuthResult, NewPasswordValues, ResetPasswordValues, SignInValues, SignUpValues } from '@/lib/auth/types'
-import { hasErrors, validateNewPassword, validateResetPassword, validateSignIn, validateSignUp } from '@/lib/auth/validation'
+import { hasErrors, isSafeAuthInput, validateNewPassword, validateResetPassword, validateSignIn, validateSignUp } from '@/lib/auth/validation'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
 import { createClient } from '@/lib/supabase/server'
 
 const NOT_CONFIGURED = { status: 'info', message: 'Logowanie nie jest jeszcze skonfigurowane' } as const
 const GENERIC_ERROR = 'Coś poszło nie tak. Spróbuj ponownie za chwilę.'
+const BAD_INPUT = { status: 'error', message: GENERIC_ERROR } as const
 const RATE_LIMITED = 'Zbyt wiele prób. Spróbuj ponownie za kilka minut.'
 
 // Links in e-mails point here. In production SITE_URL fixes it (https://…), so request headers
@@ -23,6 +24,7 @@ async function siteOrigin() {
 }
 
 export async function signIn(values: SignInValues, next?: string): Promise<AuthResult<keyof SignInValues>> {
+  if (!isSafeAuthInput(values)) return BAD_INPUT
   const fieldErrors = validateSignIn(values)
   if (hasErrors(fieldErrors)) return { status: 'error', fieldErrors }
   if (!isSupabaseConfigured) return NOT_CONFIGURED
@@ -40,6 +42,7 @@ export async function signIn(values: SignInValues, next?: string): Promise<AuthR
 }
 
 export async function signUp(values: SignUpValues): Promise<AuthResult<keyof SignUpValues>> {
+  if (!isSafeAuthInput(values)) return BAD_INPUT
   const fieldErrors = validateSignUp(values)
   if (hasErrors(fieldErrors)) return { status: 'error', fieldErrors }
   if (!isSupabaseConfigured) return NOT_CONFIGURED
@@ -65,6 +68,7 @@ export async function signUp(values: SignUpValues): Promise<AuthResult<keyof Sig
 }
 
 export async function resetPassword(values: ResetPasswordValues): Promise<AuthResult<keyof ResetPasswordValues>> {
+  if (!isSafeAuthInput(values)) return BAD_INPUT
   const fieldErrors = validateResetPassword(values)
   if (hasErrors(fieldErrors)) return { status: 'error', fieldErrors }
   if (!isSupabaseConfigured) return NOT_CONFIGURED
@@ -77,6 +81,7 @@ export async function resetPassword(values: ResetPasswordValues): Promise<AuthRe
 }
 
 export async function setNewPassword(values: NewPasswordValues): Promise<AuthResult<keyof NewPasswordValues>> {
+  if (!isSafeAuthInput(values)) return BAD_INPUT
   const fieldErrors = validateNewPassword(values)
   if (hasErrors(fieldErrors)) return { status: 'error', fieldErrors }
   if (!isSupabaseConfigured) return NOT_CONFIGURED

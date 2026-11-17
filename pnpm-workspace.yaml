@@ -1,8 +1,8 @@
 pmOnFail: ignore
 
-minimumReleaseAgeExclude:
-  - '@next/*'
-  - next
+# Supply-chain guard: refuse dependency versions published less than a day ago, so a freshly
+# compromised release is not installed before it is caught. Applies to next too (no exclude list).
+minimumReleaseAge: 1440
 
 # Security: patched versions of transitive dependencies flagged by `pnpm audit` (2026-11-08).
 overrides:
