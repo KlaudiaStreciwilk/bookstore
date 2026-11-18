@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FormStatus } from '@/components/auth/form-field'
+import { FormStatus } from '@/components/formularze/form-field'
 import { SignInForm } from '@/components/auth/sign-in-form'
 
 export const metadata: Metadata = {

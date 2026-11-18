@@ -4,7 +4,7 @@ import { startTransition } from 'react'
 import Link from 'next/link'
 import { BookMarked, LogOut, Settings } from 'lucide-react'
 import { Menu } from '@base-ui/react/menu'
-import { UserAvatar } from '@/components/user-avatar'
+import { UserAvatar } from '@/components/wspolne/user-avatar'
 import { signOut } from '@/lib/logowanie/actions'
 import type { User } from '@/lib/logowanie/types'
 

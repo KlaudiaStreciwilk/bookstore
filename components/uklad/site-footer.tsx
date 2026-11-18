@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { Brand } from '@/components/brand'
+import { Brand } from '@/components/uklad/brand'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()

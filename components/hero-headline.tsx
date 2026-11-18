@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
-import { gentleSpring } from '@/components/motion/springs'
+import { gentleSpring } from '@/components/animacje/springs'
 
 const firstLine = ['Znajdź', 'historie,']
 const secondLine = ['które', 'zostają.']

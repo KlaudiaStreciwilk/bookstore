@@ -3,8 +3,8 @@
 import { BookCard } from '@/components/catalog/book-card'
 import { useCatalog } from '@/components/catalog/catalog-provider'
 import { EmptyState } from '@/components/catalog/empty-state'
-import { Candle, Letters, SleepingCat } from '@/components/decor'
-import { Stagger } from '@/components/motion/stagger'
+import { Candle, Letters, SleepingCat } from '@/components/dekoracje/decor'
+import { Stagger } from '@/components/animacje/stagger'
 
 export function BookGrid() {
   const { filteredBooks, favoritesEnabled, isFavorite, toggleFavorite, favoritesOnly, hasActiveFilters, resetFilters } = useCatalog()

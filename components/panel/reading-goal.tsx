@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from 'react'
 import { Target } from 'lucide-react'
-import { useToast } from '@/components/toast-provider'
+import { useToast } from '@/components/dostawcy/toast-provider'
 import { setReadingGoal } from '@/lib/panel/actions'
 import { plural } from '@/lib/panel/format'
 import { MAX_GOAL } from '@/lib/panel/validation'

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { Candle, Letters, Quill } from '@/components/decor'
+import { Candle, Letters, Quill } from '@/components/dekoracje/decor'
 import type { Chapter } from '@/lib/dane/types'
 
 export function WeeklyBookSection({ chapters }: { chapters: Chapter[] }) {

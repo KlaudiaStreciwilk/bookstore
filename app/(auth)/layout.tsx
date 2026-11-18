@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { AuthShowcase } from '@/components/auth/auth-showcase'
-import { SiteHeader } from '@/components/site-header'
+import { SiteHeader } from '@/components/uklad/site-header'
 import { getCurrentUser } from '@/lib/logowanie/session'
 import { getBooks } from '@/lib/dane'
 

@@ -4,7 +4,7 @@ import type { CSSProperties, PointerEvent } from 'react'
 import { Feather } from 'lucide-react'
 import { motion, useReducedMotion, useSpring } from 'motion/react'
 import { BookCover } from '@/components/catalog/book-cover'
-import { Candle, SleepingCat } from '@/components/decor'
+import { Candle, SleepingCat } from '@/components/dekoracje/decor'
 import { useMediaQuery } from '@/lib/hooki/use-media-query'
 import type { Book } from '@/lib/dane/types'
 

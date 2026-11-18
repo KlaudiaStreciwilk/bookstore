@@ -2,8 +2,8 @@
 
 import { useId, useOptimistic, useTransition, type ReactNode } from 'react'
 import { Heart, Star } from 'lucide-react'
-import { useSharedFavorites } from '@/components/favorites-provider'
-import { useToast } from '@/components/toast-provider'
+import { useSharedFavorites } from '@/components/dostawcy/favorites-provider'
+import { useToast } from '@/components/dostawcy/toast-provider'
 import type { AuthResult } from '@/lib/logowanie/types'
 import { setRating, setShelf } from '@/lib/panel/actions'
 import { plural } from '@/lib/panel/format'

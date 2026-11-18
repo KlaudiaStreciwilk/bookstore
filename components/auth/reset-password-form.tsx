@@ -1,7 +1,7 @@
 'use client'
 
-import { FormField, FormStatus, SubmitButton, fieldA11y } from '@/components/auth/form-field'
-import { useAuthForm } from '@/components/auth/use-auth-form'
+import { FormField, FormStatus, SubmitButton, fieldA11y } from '@/components/formularze/form-field'
+import { useAuthForm } from '@/components/formularze/use-auth-form'
 import { resetPassword } from '@/lib/logowanie/actions'
 import { validateResetPassword } from '@/lib/logowanie/validation'
 

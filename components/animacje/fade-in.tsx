@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
-import { gentleSpring } from '@/components/motion/springs'
+import { gentleSpring } from '@/components/animacje/springs'
 
 type FadeInProps = HTMLMotionProps<'div'> & {
   delay?: number

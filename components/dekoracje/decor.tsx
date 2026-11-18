@@ -3,7 +3,7 @@
 
 import { useId } from 'react'
 
-export { SleepingCat } from '@/components/sleeping-cat'
+export { SleepingCat } from '@/components/dekoracje/sleeping-cat'
 
 type DecorProps = { className?: string }
 

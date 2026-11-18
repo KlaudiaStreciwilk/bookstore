@@ -2,9 +2,9 @@
 
 import { useState, useTransition, type ReactNode } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
-import { FormField, FormStatus, SubmitButton, fieldA11y } from '@/components/auth/form-field'
-import { useAuthForm } from '@/components/auth/use-auth-form'
-import { useToast } from '@/components/toast-provider'
+import { FormField, FormStatus, SubmitButton, fieldA11y } from '@/components/formularze/form-field'
+import { useAuthForm } from '@/components/formularze/use-auth-form'
+import { useToast } from '@/components/dostawcy/toast-provider'
 import { deleteReview, saveReview } from '@/lib/panel/actions'
 import { MIN_REVIEW_LENGTH, validateReview } from '@/lib/panel/validation'
 import type { ReviewValues } from '@/lib/panel/types'

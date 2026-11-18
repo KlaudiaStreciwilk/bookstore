@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@/components/auth/form-field'
-import { useAuthForm } from '@/components/auth/use-auth-form'
+import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@/components/formularze/form-field'
+import { useAuthForm } from '@/components/formularze/use-auth-form'
 import { signIn } from '@/lib/logowanie/actions'
 import type { SignInValues } from '@/lib/logowanie/types'
 import { validateSignIn } from '@/lib/logowanie/validation'

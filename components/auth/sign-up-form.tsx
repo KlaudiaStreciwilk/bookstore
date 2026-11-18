@@ -1,8 +1,8 @@
 'use client'
 
 import { AlertCircle } from 'lucide-react'
-import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@/components/auth/form-field'
-import { useAuthForm } from '@/components/auth/use-auth-form'
+import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@/components/formularze/form-field'
+import { useAuthForm } from '@/components/formularze/use-auth-form'
 import { signUp } from '@/lib/logowanie/actions'
 import { MIN_PASSWORD_LENGTH, validateSignUp } from '@/lib/logowanie/validation'
 

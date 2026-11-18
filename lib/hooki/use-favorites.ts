@@ -1,7 +1,7 @@
 'use client'
 
 import { startTransition, useCallback, useEffect, useState } from 'react'
-import { useToast } from '@/components/toast-provider'
+import { useToast } from '@/components/dostawcy/toast-provider'
 import { setFavorite } from '@/lib/panel/actions'
 
 const LEGACY_STORAGE_KEY = 'folio-favorites'
