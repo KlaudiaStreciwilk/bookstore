@@ -1,0 +1,7 @@
+/* Powiadomienia (toasty). */
+/* Toasts */
+.toast-region { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: min(420px, calc(100vw - 32px)); pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 18px 40px var(--shadow); font-size: calc(14px * var(--font-scale)); font-weight: 600; animation: toast-in .2s ease; }
+.toast svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--accent); }
+.toast-error svg { color: var(--rose); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }

@@ -1,0 +1,9 @@
+/* Stopka strony. */
+/* Footer */
+.site-footer { padding: 28px 0; border-top: 1px solid var(--line); background: var(--bg-deep); }
+.site-footer .page-shell { display: flex; align-items: center; justify-content: space-between; }
+.site-footer .brand-logo { width: 40px; }
+.site-footer .brand-name { font-size: calc(22px * var(--font-scale)); }
+.site-footer p, .site-footer a:not(.brand) { color: var(--ink-soft); font-size: calc(14px * var(--font-scale)); }
+.site-footer a:not(.brand) { display: inline-flex; align-items: center; gap: 7px; }
+.site-footer a svg { width: 15px; }

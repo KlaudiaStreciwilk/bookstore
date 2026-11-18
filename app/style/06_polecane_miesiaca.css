@@ -1,0 +1,20 @@
+/* Strona glowna: sekcja polecanych w miesiacu. */
+/* Monthly picks */
+.monthly-section { position: relative; padding: 100px 0 96px; background: var(--bg); }
+.monthly-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
+.monthly-eyebrow { margin: 0 0 12px; }
+.monthly-heading h2, .catalog-heading h2, .weekly-copy h2 { margin: 0; color: var(--ink); font-family: var(--font-display-stack); font-size: calc(clamp(46px, 4.4vw, 64px) * var(--heading-scale)); font-weight: 600; line-height: .98; letter-spacing: -.01em; }
+.monthly-intro { margin: 14px 0 0; color: var(--ink-soft); font-size: calc(17px * var(--font-scale)); line-height: 1.6; }
+.month-tabs { display: inline-flex; flex: 0 0 auto; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.month-tab { position: relative; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font-family: var(--font-engraved-stack); font-size: calc(14px * var(--font-scale)); font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: color .2s ease; }
+.month-tab:hover { color: var(--ink); }
+.month-tab[aria-selected="true"] { color: var(--on-accent); }
+.month-tab-pill { position: absolute; inset: 0; border-radius: 999px; background: var(--accent-strong); }
+.month-tab-label { position: relative; }
+.monthly-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--shelf-gap); }
+.book-card-detailed .card-title-row h3 { font-size: calc(22px * var(--font-scale)); }
+.book-card-detailed .rating { font-size: calc(13px * var(--font-scale)); }
+.book-card-detailed .book-byline { font-size: calc(15px * var(--font-scale)); }
+.book-card-detailed .book-meta { color: var(--accent); font-size: calc(12px * var(--font-scale)); text-transform: uppercase; }
+.book-description { display: -webkit-box; margin: 10px 0 0; overflow: hidden; color: var(--ink-soft); font-size: calc(15px * var(--font-scale)); line-height: 1.6; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.book-card { -webkit-tap-highlight-color: transparent; }

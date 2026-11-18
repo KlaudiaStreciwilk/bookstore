@@ -1,0 +1,50 @@
+/* Katalog: filtry, wyszukiwarka, siatka ksiazek, pusty stan. */
+/* Catalog */
+.catalog-section { padding: 103px 0 58px; background: var(--bg-elev); }
+.catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 38px; }
+.catalog-eyebrow { margin: 0 0 12px; }
+.mobile-break { display: none; }
+.catalog-intro { max-width: 420px; margin: 0 7px 5px 0; color: var(--ink-soft); font-size: calc(16px * var(--font-scale)); line-height: 1.75; }
+.filter-panel { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.25fr; gap: 18px; padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); box-shadow: 0 12px 26px -16px var(--shadow); }
+.search-field, .select-field, .rating-filter { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.search-field > span, .select-field > span:first-child, .rating-filter legend, .filter-label { color: var(--ink-soft); font-family: var(--font-engraved-stack); text-transform: uppercase; letter-spacing: .12em; font-size: calc(12px * var(--font-scale)); font-weight: 700; }
+.search-input-wrap, .select-wrap { min-height: 46px; min-width: 0; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); }
+.search-input-wrap { padding: 0 12px; gap: 8px; }
+.search-input-wrap svg { width: 16px; height: 16px; color: var(--ink-faint); flex: 0 0 auto; }
+.search-input-wrap input { min-width: 0; width: 100%; outline: 0; border: 0; background: transparent; color: var(--ink); font-size: calc(15px * var(--font-scale)); }
+.search-input-wrap input::placeholder { color: var(--ink-faint); }
+.search-input-wrap:focus-within, .select-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.select-wrap { position: relative; padding: 0 12px; }
+.select-wrap select { appearance: none; width: 100%; min-width: 0; padding-right: 20px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: calc(15px * var(--font-scale)); cursor: pointer; }
+.select-wrap select option { background: var(--surface); color: var(--ink); }
+.select-wrap > svg { position: absolute; right: 10px; width: 16px; color: var(--ink-soft); pointer-events: none; }
+.rating-filter { margin: 0; padding: 0; border: 0; }
+.rating-filter legend { margin-bottom: 8px; padding: 0; }
+.rating-options { min-height: 46px; display: flex; gap: 5px; padding: 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); }
+.filter-option { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 1; border: 0; border-radius: 3px; background: transparent; color: var(--ink-soft); font-size: calc(14px * var(--font-scale)); cursor: pointer; transition: background .15s, color .15s; }
+.filter-option:hover { background: var(--bg-elev); color: var(--ink); }
+.filter-option:has(:checked) { background: var(--accent-strong); color: var(--on-accent); font-weight: 700; }
+.genre-filter { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding-top: 2px; }
+.filter-label { flex: 0 0 auto; }
+.genre-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.genre-pill { position: relative; display: inline-flex; align-items: center; min-height: 36px; border: 1px solid var(--line); border-radius: 99px; padding: 0 14px; color: var(--ink-soft); background: var(--surface-2); font-size: calc(14px * var(--font-scale)); cursor: pointer; transition: all .15s ease; }
+.genre-pill:hover { border-color: var(--accent); color: var(--ink); }
+/* Native radios drive the rating and genre pills; the input is hidden and the label is the visible control. */
+.filter-option input, .genre-pill input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.filter-option:has(:focus-visible), .genre-pill:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.genre-pill:has(:checked) { color: var(--on-accent); background: var(--accent-strong); border-color: var(--accent-strong); }
+.results-heading { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 20px; }
+.results-heading p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font-family: var(--font-engraved-stack); font-size: calc(14px * var(--font-scale)); font-weight: 700; letter-spacing: .08em; }
+.results-dot { width: 6px; height: 6px; transform: rotate(45deg); background: var(--accent); }
+.result-total { min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-family: var(--font-body-stack); font-size: calc(12px * var(--font-scale)); }
+.clear-filters { padding: 5px 0; border: 0; background: transparent; color: var(--ink-soft); font-size: calc(14px * var(--font-scale)); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--shelf-gap); }
+.empty-state { padding: 60px 20px 74px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.empty-icon { display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: var(--surface); }
+.empty-icon svg { width: 24px; }
+.empty-state h3 { margin: 17px 0 8px; font: 700 calc(30px * var(--font-scale)) var(--font-display-stack); }
+.empty-state p { max-width: 410px; margin: 0; color: var(--ink-soft); font-size: calc(15px * var(--font-scale)); line-height: 1.7; }
+.compact-cta { min-height: 48px; margin-top: 20px; font-size: calc(13px * var(--font-scale)); }
+.catalog-footer { display: flex; justify-content: space-between; margin-top: 51px; border-top: 1px solid var(--line); padding-top: 17px; color: var(--ink-soft); font: italic calc(14px * var(--font-scale)) var(--font-body-stack); }
+.catalog-footer span:last-child { display: flex; align-items: center; gap: 7px; }
+.catalog-footer svg { width: 14px; color: var(--accent); }

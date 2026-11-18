@@ -1,0 +1,5 @@
+/* Przycisk przelaczania motywu jasny/ciemny. */
+/* Theme toggle */
+.theme-toggle { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: calc(14px * var(--font-scale)); font-weight: 700; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.theme-toggle:hover { background: var(--bg-elev); border-color: var(--accent); }
+.theme-toggle svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--accent); }
