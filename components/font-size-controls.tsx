@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { DEFAULT_FONT_SCALE, FONT_SCALES, FONT_SCALE_STORAGE_KEY } from '@/lib/font-scale'
+import { DEFAULT_FONT_SCALE, FONT_SCALES, FONT_SCALE_STORAGE_KEY } from '@/lib/wyglad/font-scale'
 
 function applyFontScale(scale: number) {
   document.documentElement.style.setProperty('--font-scale', String(scale))

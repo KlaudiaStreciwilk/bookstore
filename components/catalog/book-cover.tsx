@@ -1,4 +1,4 @@
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 // Real cover art when the book has it; otherwise a placeholder jacket: a soft colour per book, the title set in type, and a note.
 export function BookCover({ book, large = false }: { book: Book; large?: boolean }) {

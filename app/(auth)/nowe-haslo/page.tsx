@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NewPasswordForm } from '@/components/auth/new-password-form'
-import { getCurrentUser } from '@/lib/auth/session'
+import { getCurrentUser } from '@/lib/logowanie/session'
 
 export const metadata: Metadata = {
   title: 'Nowe hasło — Książkarnia',

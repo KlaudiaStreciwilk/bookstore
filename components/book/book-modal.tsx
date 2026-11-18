@@ -7,7 +7,7 @@ import { motion } from 'motion/react'
 import { BookViewer } from '@/components/book/book-viewer'
 import { clearBookOrigin, getBookOrigin } from '@/lib/book-origin'
 import type { RatingStats } from '@/lib/panel/types'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
 

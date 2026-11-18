@@ -6,7 +6,7 @@ import { BookCard } from '@/components/catalog/book-card'
 import { useCatalog } from '@/components/catalog/catalog-provider'
 import { Candle, SleepingCat } from '@/components/decor'
 import { gentleSpring } from '@/components/motion/springs'
-import type { MonthlyPickWithBooks } from '@/lib/types'
+import type { MonthlyPickWithBooks } from '@/lib/dane/types'
 
 const PANEL_ID = 'monthly-picks-panel'
 const tabId = (month: string) => `monthly-tab-${month}`

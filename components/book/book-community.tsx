@@ -3,10 +3,10 @@ import { FavoriteToggle, ShelfSelect, StarInput } from '@/components/book/book-c
 import { ReviewCard, ReviewForm } from '@/components/book/review-card'
 import { StarsDisplay } from '@/components/rating'
 import { UserAvatar } from '@/components/user-avatar'
-import type { User } from '@/lib/auth/types'
+import type { User } from '@/lib/logowanie/types'
 import { getBookRatingStats, getBookReviews, getBookState } from '@/lib/panel/data'
 import { formatAverage, formatDate, votesLabel } from '@/lib/panel/format'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 // Public part of a book page: average rating, the reader's own controls and all reviews.
 export async function BookCommunity({ book, user }: { book: Book; user: User | null }) {

@@ -1,8 +1,8 @@
 'use client'
 
 import { useRef, useState, useTransition, type FormEvent } from 'react'
-import type { AuthResult, FieldErrors } from '@/lib/auth/types'
-import { hasErrors } from '@/lib/auth/validation'
+import type { AuthResult, FieldErrors } from '@/lib/logowanie/types'
+import { hasErrors } from '@/lib/logowanie/validation'
 
 type Options<Values extends Record<string, unknown>> = {
   initialValues: Values

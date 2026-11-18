@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { BookMarked, LogOut, Settings } from 'lucide-react'
 import { Menu } from '@base-ui/react/menu'
 import { UserAvatar } from '@/components/user-avatar'
-import { signOut } from '@/lib/auth/actions'
-import type { User } from '@/lib/auth/types'
+import { signOut } from '@/lib/logowanie/actions'
+import type { User } from '@/lib/logowanie/types'
 
 // Avatar + dropdown for a logged-in user. Base UI handles focus, arrow keys and Escape.
 export function UserMenu({ user }: { user: User }) {

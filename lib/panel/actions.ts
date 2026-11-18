@@ -2,14 +2,14 @@
 
 import { createClient as createPlainClient } from '@supabase/supabase-js'
 import { revalidatePath } from 'next/cache'
-import { getCurrentUser } from '@/lib/auth/session'
-import type { AuthResult, ChangePasswordValues, ProfileValues } from '@/lib/auth/types'
-import { hasErrors, validateChangePassword, validateProfile } from '@/lib/auth/validation'
-import { getBookById } from '@/lib/data'
+import { getCurrentUser } from '@/lib/logowanie/session'
+import type { AuthResult, ChangePasswordValues, ProfileValues } from '@/lib/logowanie/types'
+import { hasErrors, validateChangePassword, validateProfile } from '@/lib/logowanie/validation'
+import { getBookById } from '@/lib/dane'
 import { shelfLabel, type ActivityDetails, type ActivityType, type ReviewValues, type ShelfStatus } from '@/lib/panel/types'
 import { MAX_AVATAR_BYTES, cleanText, detectImageType, isValidGoal, isValidRating, validateReview } from '@/lib/panel/validation'
-import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from '@/lib/supabase/config'
-import { createClient } from '@/lib/supabase/server'
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from '@/lib/baza_danych/config'
+import { createClient } from '@/lib/baza_danych/server'
 
 // Server Actions can be called directly with any arguments, so each one checks the session and
 // its input itself. All queries also carry `user_id`, and RLS in the database enforces it again.

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { buildCsp, createNonce } from '@/lib/security/csp'
-import { clientIp, hitRateLimit } from '@/lib/security/rate-limit'
-import { updateSession } from '@/lib/supabase/proxy'
+import { buildCsp, createNonce } from '@/lib/bezpieczenstwo/csp'
+import { clientIp, hitRateLimit } from '@/lib/bezpieczenstwo/rate-limit'
+import { updateSession } from '@/lib/baza_danych/proxy'
 
 // Site-wide ceiling per client, across every route (pages, Server Actions, API). Normal browsing
 // stays far below it; a flood is cut here with a cheap 429 before it reaches page rendering or the

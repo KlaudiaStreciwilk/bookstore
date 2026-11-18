@@ -3,8 +3,8 @@
 import { AlertCircle } from 'lucide-react'
 import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@/components/auth/form-field'
 import { useAuthForm } from '@/components/auth/use-auth-form'
-import { signUp } from '@/lib/auth/actions'
-import { MIN_PASSWORD_LENGTH, validateSignUp } from '@/lib/auth/validation'
+import { signUp } from '@/lib/logowanie/actions'
+import { MIN_PASSWORD_LENGTH, validateSignUp } from '@/lib/logowanie/validation'
 
 export function SignUpForm() {
   const { values, errors, pending, result, formRef, setValue, handleSubmit } = useAuthForm({

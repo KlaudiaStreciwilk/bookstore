@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { safeNextPath } from '@/lib/auth/redirect'
-import { createClient } from '@/lib/supabase/server'
+import { safeNextPath } from '@/lib/logowanie/redirect'
+import { createClient } from '@/lib/baza_danych/server'
 
 // Landing point for links in e-mails (account confirmation, password reset).
 export async function GET(request: NextRequest) {

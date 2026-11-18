@@ -2,7 +2,7 @@ import { Feather } from 'lucide-react'
 import { BookCover } from '@/components/catalog/book-cover'
 import { Candle, SleepingCat } from '@/components/decor'
 import { FadeIn } from '@/components/motion/fade-in'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 // Decorative side panel of the auth pages: books standing on a shelf and a short slogan. Hidden on phones.
 export function AuthShowcase({ books }: { books: Book[] }) {

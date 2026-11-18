@@ -8,7 +8,7 @@ import { useSharedFavorites } from '@/components/favorites-provider'
 import { Rating } from '@/components/rating'
 import { votesLabel } from '@/lib/panel/format'
 import type { RatingStats } from '@/lib/panel/types'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 /** Must match the CSS transition of `.book-spread` / `.book-leaf`. */
 const OPEN_MS = 900

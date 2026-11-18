@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { ReviewForm } from '@/components/book/review-card'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 export function ReviewComposer({ books }: { books: Book[] }) {
   const [bookId, setBookId] = useState('')

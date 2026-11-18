@@ -2,7 +2,7 @@
 
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { AlertCircle, Eye, EyeOff, LoaderCircle } from 'lucide-react'
-import type { AuthResult } from '@/lib/auth/types'
+import type { AuthResult } from '@/lib/logowanie/types'
 
 // ARIA wiring for an input with an optional hint and error message.
 export function fieldA11y(id: string, error?: string, hint?: string) {

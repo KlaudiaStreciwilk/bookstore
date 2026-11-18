@@ -5,8 +5,8 @@ import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@
 import { useAuthForm } from '@/components/auth/use-auth-form'
 import { useToast } from '@/components/toast-provider'
 import { UserAvatar } from '@/components/user-avatar'
-import type { ChangePasswordValues, ProfileValues, User } from '@/lib/auth/types'
-import { MIN_PASSWORD_LENGTH, validateChangePassword, validateProfile } from '@/lib/auth/validation'
+import type { ChangePasswordValues, ProfileValues, User } from '@/lib/logowanie/types'
+import { MIN_PASSWORD_LENGTH, validateChangePassword, validateProfile } from '@/lib/logowanie/validation'
 import { changePassword, removeAvatar, updateProfile, uploadAvatar } from '@/lib/panel/actions'
 import { MAX_AVATAR_BYTES } from '@/lib/panel/validation'
 

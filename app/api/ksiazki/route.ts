@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { apiError, apiJson, enforceRateLimit } from '@/lib/api/http'
-import { getBooks, getGenres } from '@/lib/data'
-import type { Book } from '@/lib/types'
+import { getBooks, getGenres } from '@/lib/dane'
+import type { Book } from '@/lib/dane/types'
 
 // Public, read-only catalog as JSON. Backed by the static catalog, so there is nothing private to
 // leak; the endpoint still validates its query and rate-limits callers.

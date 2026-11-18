@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight, BookOpen } from 'lucide-react'
 import { BookCover } from '@/components/catalog/book-cover'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 export function PanelHeading({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return (

@@ -5,8 +5,8 @@ import { MonthlyPicksSection } from '@/components/monthly-picks-section'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { WeeklyBookSection } from '@/components/weekly-book-section'
-import { getCurrentUser } from '@/lib/auth/session'
-import { getBooks, getFeaturedBook, getGenres, getMonthlyPicks, getWeeklyBook } from '@/lib/data'
+import { getCurrentUser } from '@/lib/logowanie/session'
+import { getBooks, getFeaturedBook, getGenres, getMonthlyPicks, getWeeklyBook } from '@/lib/dane'
 
 export default async function Page() {
   const [books, genres, featuredBook, weeklyBook, monthlyPicks, user] = await Promise.all([getBooks(), getGenres(), getFeaturedBook(), getWeeklyBook(), getMonthlyPicks(), getCurrentUser()])

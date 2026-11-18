@@ -5,10 +5,10 @@ import { ArrowLeft } from 'lucide-react'
 import { BookCommunity } from '@/components/book/book-community'
 import { BookViewer } from '@/components/book/book-viewer'
 import { SiteHeader } from '@/components/site-header'
-import { getCurrentUser } from '@/lib/auth/session'
-import { getBookBySlug, getBooks } from '@/lib/data'
+import { getCurrentUser } from '@/lib/logowanie/session'
+import { getBookBySlug, getBooks } from '@/lib/dane'
 import { getBookRatingStats } from '@/lib/panel/data'
-import { isSupabaseConfigured } from '@/lib/supabase/config'
+import { isSupabaseConfigured } from '@/lib/baza_danych/config'
 
 type BookPageProps = { params: Promise<{ slug: string }> }
 

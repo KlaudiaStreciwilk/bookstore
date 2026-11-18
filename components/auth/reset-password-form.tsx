@@ -2,8 +2,8 @@
 
 import { FormField, FormStatus, SubmitButton, fieldA11y } from '@/components/auth/form-field'
 import { useAuthForm } from '@/components/auth/use-auth-form'
-import { resetPassword } from '@/lib/auth/actions'
-import { validateResetPassword } from '@/lib/auth/validation'
+import { resetPassword } from '@/lib/logowanie/actions'
+import { validateResetPassword } from '@/lib/logowanie/validation'
 
 export function ResetPasswordForm() {
   const { values, errors, pending, result, formRef, setValue, handleSubmit } = useAuthForm({

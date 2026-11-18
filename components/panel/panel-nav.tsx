@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { BookOpen, Heart, Home, LibraryBig, LogOut, MessageSquareText, Settings, Star } from 'lucide-react'
-import { signOut } from '@/lib/auth/actions'
+import { signOut } from '@/lib/logowanie/actions'
 
 const LINKS = [
   { href: '/panel', label: 'Start', icon: Home },

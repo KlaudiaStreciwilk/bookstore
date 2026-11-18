@@ -1,5 +1,5 @@
 import type { RatingStats, UserBook, UserRating } from '@/lib/panel/types'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 export type Recommendation = { book: Book; reason: string }
 

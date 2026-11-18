@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server'
 import { apiError, apiJson, enforceRateLimit, isSlug } from '@/lib/api/http'
-import { getBookBySlug } from '@/lib/data'
+import { getBookBySlug } from '@/lib/dane'
 import { getBookRatingStats } from '@/lib/panel/data'
 
 // Public detail of one book plus its (public) rating statistics.

@@ -1,4 +1,4 @@
-import type { FieldErrors } from '@/lib/auth/types'
+import type { FieldErrors } from '@/lib/logowanie/types'
 import type { ReviewValues } from '@/lib/panel/types'
 
 export const MIN_REVIEW_LENGTH = 20

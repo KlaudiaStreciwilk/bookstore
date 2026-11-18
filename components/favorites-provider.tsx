@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, type ReactNode } from 'react'
-import { useFavorites } from '@/lib/hooks/use-favorites'
+import { useFavorites } from '@/lib/hooki/use-favorites'
 
 type FavoritesContextValue = ReturnType<typeof useFavorites>
 

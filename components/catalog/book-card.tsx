@@ -9,7 +9,7 @@ import { snappySpring } from '@/components/motion/springs'
 import { StaggerItem } from '@/components/motion/stagger'
 import { Rating } from '@/components/rating'
 import { setBookOrigin } from '@/lib/book-origin'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 type BookCardProps = {
   book: Book

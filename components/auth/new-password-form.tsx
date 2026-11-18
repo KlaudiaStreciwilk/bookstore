@@ -2,8 +2,8 @@
 
 import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@/components/auth/form-field'
 import { useAuthForm } from '@/components/auth/use-auth-form'
-import { setNewPassword } from '@/lib/auth/actions'
-import { MIN_PASSWORD_LENGTH, validateNewPassword } from '@/lib/auth/validation'
+import { setNewPassword } from '@/lib/logowanie/actions'
+import { MIN_PASSWORD_LENGTH, validateNewPassword } from '@/lib/logowanie/validation'
 
 export function NewPasswordForm() {
   const { values, errors, pending, result, formRef, setValue, handleSubmit } = useAuthForm({

@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { FormField, FormStatus, PasswordInput, SubmitButton, fieldA11y } from '@/components/auth/form-field'
 import { useAuthForm } from '@/components/auth/use-auth-form'
-import { signIn } from '@/lib/auth/actions'
-import type { SignInValues } from '@/lib/auth/types'
-import { validateSignIn } from '@/lib/auth/validation'
+import { signIn } from '@/lib/logowanie/actions'
+import type { SignInValues } from '@/lib/logowanie/types'
+import { validateSignIn } from '@/lib/logowanie/validation'
 
 export function SignInForm({ next }: { next?: string }) {
   const { values, errors, pending, result, formRef, setValue, handleSubmit } = useAuthForm({

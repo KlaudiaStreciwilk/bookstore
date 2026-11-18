@@ -6,7 +6,7 @@ import { UserMenu } from '@/components/auth/user-menu'
 import { Brand } from '@/components/brand'
 import { useOptionalCatalog } from '@/components/catalog/catalog-provider'
 import { ThemeToggle } from '@/components/theme-toggle'
-import type { User } from '@/lib/auth/types'
+import type { User } from '@/lib/logowanie/types'
 
 function scrollToCatalog() {
   document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' })

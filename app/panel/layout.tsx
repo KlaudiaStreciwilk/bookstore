@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { PanelNav } from '@/components/panel/panel-nav'
 import { SiteHeader } from '@/components/site-header'
-import { requireUser } from '@/lib/auth/session'
+import { requireUser } from '@/lib/logowanie/session'
 
 export const metadata: Metadata = {
   title: 'Mój panel — Książkarnia',

@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
-import { safeNextPath } from '@/lib/auth/redirect'
-import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from '@/lib/supabase/config'
+import { safeNextPath } from '@/lib/logowanie/redirect'
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from '@/lib/baza_danych/config'
 
 const GUEST_ONLY_PATHS = ['/logowanie', '/rejestracja']
 

@@ -1,6 +1,6 @@
 import { PanelHeading } from '@/components/panel/panel-parts'
 import { AvatarForm, PasswordForm, ProfileForm } from '@/components/panel/settings-forms'
-import { requireUser } from '@/lib/auth/session'
+import { requireUser } from '@/lib/logowanie/session'
 
 export default async function SettingsPage() {
   const user = await requireUser('/panel/ustawienia')

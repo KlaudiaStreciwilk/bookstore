@@ -1,6 +1,6 @@
 import { FavoriteToggle } from '@/components/book/book-controls'
 import { PanelBookRow, PanelEmpty, PanelHeading } from '@/components/panel/panel-parts'
-import { requireUser } from '@/lib/auth/session'
+import { requireUser } from '@/lib/logowanie/session'
 import { getBooksById, getUserBooks } from '@/lib/panel/data'
 
 export default async function FavoritesPage() {

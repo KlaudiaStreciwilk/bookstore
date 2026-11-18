@@ -6,7 +6,7 @@ import { Search } from 'lucide-react'
 import { FavoriteToggle, ShelfSelect, StarInput } from '@/components/book/book-controls'
 import { BookCover } from '@/components/catalog/book-cover'
 import type { BookState } from '@/lib/panel/types'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 const MAX_RESULTS = 6
 

@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation'
 import { BookQuickActions } from '@/components/book/book-community'
 import { BookModal } from '@/components/book/book-modal'
-import { getCurrentUser } from '@/lib/auth/session'
-import { getBookBySlug, getBooks } from '@/lib/data'
+import { getCurrentUser } from '@/lib/logowanie/session'
+import { getBookBySlug, getBooks } from '@/lib/dane'
 import { getBookRatingStats, getBookState } from '@/lib/panel/data'
-import { isSupabaseConfigured } from '@/lib/supabase/config'
+import { isSupabaseConfigured } from '@/lib/baza_danych/config'
 
 // Intercepts /ksiazka/[slug] during in-app navigation and shows the book over the current page.
 export async function generateStaticParams() {

@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { useSharedFavorites } from '@/components/favorites-provider'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 export const ALL_GENRES = 'Wszystkie'
 export const ALL_AUTHORS = 'Wszyscy autorzy'

@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { recommendBooks } from '../lib/panel/recommendations'
-import type { Book } from '../lib/types'
+import type { Book } from '../lib/dane/types'
 
 const env = Object.fromEntries(readFileSync('.env.local', 'utf8').split(/\r?\n/).filter((line) => line.includes('=')).map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1).replace(/^"|"$/g, '')]))
 const supabaseUrl = env.NEXT_PUBLIC_SUPABASE_URL

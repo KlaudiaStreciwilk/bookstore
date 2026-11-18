@@ -1,4 +1,4 @@
-import { supabaseUrl } from '@/lib/supabase/config'
+import { supabaseUrl } from '@/lib/baza_danych/config'
 
 // Content Security Policy with a fresh nonce per request (Next.js applies it to its own scripts).
 // Only scripts carrying the nonce may run, so injected markup cannot execute JavaScript.

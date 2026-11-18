@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Candle, Letters, Quill } from '@/components/decor'
-import type { Chapter } from '@/lib/types'
+import type { Chapter } from '@/lib/dane/types'
 
 export function WeeklyBookSection({ chapters }: { chapters: Chapter[] }) {
   const [chapterIndex, setChapterIndex] = useState(0)

@@ -1,8 +1,8 @@
 import { cache } from 'react'
 import { redirect } from 'next/navigation'
-import type { User } from '@/lib/auth/types'
-import { avatarUrl, isSupabaseConfigured } from '@/lib/supabase/config'
-import { createClient } from '@/lib/supabase/server'
+import type { User } from '@/lib/logowanie/types'
+import { avatarUrl, isSupabaseConfigured } from '@/lib/baza_danych/config'
+import { createClient } from '@/lib/baza_danych/server'
 
 // Single source of truth for "who is logged in". The header switches between the
 // guest buttons and the avatar menu based on this value. Cached per request.

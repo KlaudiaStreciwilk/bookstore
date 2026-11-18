@@ -1,6 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
-import { supabaseAnonKey, supabaseUrl } from '@/lib/supabase/config'
+import { supabaseAnonKey, supabaseUrl } from '@/lib/baza_danych/config'
 
 // Acts as the visitor: every query runs under their session, so Row Level Security applies.
 export async function createClient() {

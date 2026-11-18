@@ -1,8 +1,8 @@
-import { getBooks } from '@/lib/data'
-import { avatarUrl, isSupabaseConfigured } from '@/lib/supabase/config'
-import { createClient } from '@/lib/supabase/server'
+import { getBooks } from '@/lib/dane'
+import { avatarUrl, isSupabaseConfigured } from '@/lib/baza_danych/config'
+import { createClient } from '@/lib/baza_danych/server'
 import type { ActivityEntry, BookState, PublicReview, RatingStats, ReadingGoal, Review, ShelfStatus, UserBook, UserRating } from '@/lib/panel/types'
-import type { Book } from '@/lib/types'
+import type { Book } from '@/lib/dane/types'
 
 type ReviewRow = { id: string; user_id: string; book_id: string; title: string | null; body: string; created_at: string; updated_at: string }
 type PublicReviewRow = ReviewRow & { profiles: { display_name: string; avatar_path: string | null } | null }

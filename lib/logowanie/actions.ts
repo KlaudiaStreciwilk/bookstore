@@ -3,11 +3,11 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { safeNextPath } from '@/lib/auth/redirect'
-import type { AuthResult, NewPasswordValues, ResetPasswordValues, SignInValues, SignUpValues } from '@/lib/auth/types'
-import { hasErrors, isSafeAuthInput, validateNewPassword, validateResetPassword, validateSignIn, validateSignUp } from '@/lib/auth/validation'
-import { isSupabaseConfigured } from '@/lib/supabase/config'
-import { createClient } from '@/lib/supabase/server'
+import { safeNextPath } from '@/lib/logowanie/redirect'
+import type { AuthResult, NewPasswordValues, ResetPasswordValues, SignInValues, SignUpValues } from '@/lib/logowanie/types'
+import { hasErrors, isSafeAuthInput, validateNewPassword, validateResetPassword, validateSignIn, validateSignUp } from '@/lib/logowanie/validation'
+import { isSupabaseConfigured } from '@/lib/baza_danych/config'
+import { createClient } from '@/lib/baza_danych/server'
 
 const NOT_CONFIGURED = { status: 'info', message: 'Logowanie nie jest jeszcze skonfigurowane' } as const
 const GENERIC_ERROR = 'Coś poszło nie tak. Spróbuj ponownie za chwilę.'

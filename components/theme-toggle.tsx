@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { THEME_STORAGE_KEY, type Theme } from '@/lib/theme'
+import { THEME_STORAGE_KEY, type Theme } from '@/lib/wyglad/theme'
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement

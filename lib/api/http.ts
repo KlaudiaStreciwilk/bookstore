@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { clientIp, hitRateLimit } from '@/lib/security/rate-limit'
+import { clientIp, hitRateLimit } from '@/lib/bezpieczenstwo/rate-limit'
 
 // Shared helpers for the public API route handlers: uniform JSON shape, safe headers, generic
 // errors (never leak internals) and one place that enforces rate limits.

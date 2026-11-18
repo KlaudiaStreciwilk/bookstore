@@ -1,4 +1,4 @@
-import type { Book, MonthlyPickWithBooks, WeeklyBook } from '@/lib/types'
+import type { Book, MonthlyPickWithBooks, WeeklyBook } from '@/lib/dane/types'
 import { books, chapters, featuredBookSlug, genres, monthlyPicks, weeklyBookSlug } from './mock'
 
 // Data access layer. Currently backed by mock data — swap these implementations for CMS calls later.

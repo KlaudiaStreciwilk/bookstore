@@ -1,4 +1,4 @@
-import type { Book, Chapter, MonthlyPick } from '@/lib/types'
+import type { Book, Chapter, MonthlyPick } from '@/lib/dane/types'
 
 export const books: Book[] = [
   { id: 'gdzie-spiewaja-raki', slug: 'gdzie-spiewaja-raki', title: 'Gdzie śpiewają raki', author: 'Delia Owens', genre: 'Powieść', year: 2018, rating: 4.8, cover: 'cover-photo', coverImage: '/okladki/gdzie-spiewaja-raki.jpg', color: 'sunset peach', accentColor: '#ee9a6e', tag: 'Nowość', description: 'Opowieść o Dziewczynie z Bagien, która dorasta w odosobnieniu na mokradłach Karoliny Północnej.', longDescription: 'Kya Clark przez lata żyje samotnie na bagnach, ucząc się praw natury. Gdy w miasteczku zostaje odnalezione ciało lokalnego przystojniaka, podejrzana społeczność natychmiast oskarża zamkniętą w sobie dziewczynę. To wzruszająca historia o samotności, miłości oraz tajemnicy morderstwa.', quote: 'Gdzie śpiewają raki, tam żyją stworzenia naprawdę dzikie.' },

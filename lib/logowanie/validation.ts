@@ -1,4 +1,4 @@
-import type { ChangePasswordValues, FieldErrors, NewPasswordValues, ProfileValues, ResetPasswordValues, SignInValues, SignUpValues } from '@/lib/auth/types'
+import type { ChangePasswordValues, FieldErrors, NewPasswordValues, ProfileValues, ResetPasswordValues, SignInValues, SignUpValues } from '@/lib/logowanie/types'
 
 // Pure validators shared by the forms (instant feedback) and the server actions (trust boundary).
 // Errors are returned in field order, so the first key is the first invalid field.

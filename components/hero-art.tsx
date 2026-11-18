@@ -5,8 +5,8 @@ import { Feather } from 'lucide-react'
 import { motion, useReducedMotion, useSpring } from 'motion/react'
 import { BookCover } from '@/components/catalog/book-cover'
 import { Candle, SleepingCat } from '@/components/decor'
-import { useMediaQuery } from '@/lib/hooks/use-media-query'
-import type { Book } from '@/lib/types'
+import { useMediaQuery } from '@/lib/hooki/use-media-query'
+import type { Book } from '@/lib/dane/types'
 
 const MAX_TILT = 6
 const tiltSpring = { stiffness: 140, damping: 18, mass: 0.6 }

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { AuthShowcase } from '@/components/auth/auth-showcase'
 import { SiteHeader } from '@/components/site-header'
-import { getCurrentUser } from '@/lib/auth/session'
-import { getBooks } from '@/lib/data'
+import { getCurrentUser } from '@/lib/logowanie/session'
+import { getBooks } from '@/lib/dane'
 
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const [user, books] = await Promise.all([getCurrentUser(), getBooks()])

@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AlertCircle, Check } from 'lucide-react'
-import type { AuthResult } from '@/lib/auth/types'
+import type { AuthResult } from '@/lib/logowanie/types'
 
 const VISIBLE_MS = 4000
 
