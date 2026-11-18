@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ReviewForm } from '@/components/book/review-card'
+import { ReviewForm } from '@/components/ksiazka/review-card'
 import type { Book } from '@/lib/dane/types'
 
 export function ReviewComposer({ books }: { books: Book[] }) {

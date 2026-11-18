@@ -1,5 +1,5 @@
 import { Feather } from 'lucide-react'
-import { BookCover } from '@/components/catalog/book-cover'
+import { BookCover } from '@/components/katalog/book-cover'
 import { Candle, SleepingCat } from '@/components/dekoracje/decor'
 import { FadeIn } from '@/components/animacje/fade-in'
 import type { Book } from '@/lib/dane/types'

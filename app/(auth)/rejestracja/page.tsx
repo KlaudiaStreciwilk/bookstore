@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SignUpForm } from '@/components/auth/sign-up-form'
+import { SignUpForm } from '@/components/logowanie/sign-up-form'
 
 export const metadata: Metadata = {
   title: 'Załóż konto — Książkarnia',

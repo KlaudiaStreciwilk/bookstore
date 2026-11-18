@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
-import { BookQuickActions } from '@/components/book/book-community'
-import { BookModal } from '@/components/book/book-modal'
+import { BookQuickActions } from '@/components/ksiazka/book-community'
+import { BookModal } from '@/components/ksiazka/book-modal'
 import { getCurrentUser } from '@/lib/logowanie/session'
 import { getBookBySlug, getBooks } from '@/lib/dane'
 import { getBookRatingStats, getBookState } from '@/lib/panel/data'

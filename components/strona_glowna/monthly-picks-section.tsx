@@ -2,8 +2,8 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
-import { BookCard } from '@/components/catalog/book-card'
-import { useCatalog } from '@/components/catalog/catalog-provider'
+import { BookCard } from '@/components/katalog/book-card'
+import { useCatalog } from '@/components/katalog/catalog-provider'
 import { Candle, SleepingCat } from '@/components/dekoracje/decor'
 import { gentleSpring } from '@/components/animacje/springs'
 import type { MonthlyPickWithBooks } from '@/lib/dane/types'

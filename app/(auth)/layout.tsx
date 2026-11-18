@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AuthShowcase } from '@/components/auth/auth-showcase'
+import { AuthShowcase } from '@/components/logowanie/auth-showcase'
 import { SiteHeader } from '@/components/uklad/site-header'
 import { getCurrentUser } from '@/lib/logowanie/session'
 import { getBooks } from '@/lib/dane'

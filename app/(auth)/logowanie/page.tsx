@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FormStatus } from '@/components/formularze/form-field'
-import { SignInForm } from '@/components/auth/sign-in-form'
+import { SignInForm } from '@/components/logowanie/sign-in-form'
 
 export const metadata: Metadata = {
   title: 'Zaloguj się — Książkarnia',

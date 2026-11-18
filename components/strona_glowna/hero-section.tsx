@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, Feather } from 'lucide-react'
-import { HeroArt } from '@/components/hero-art'
-import { HeroHeadline } from '@/components/hero-headline'
+import { HeroArt } from '@/components/strona_glowna/hero-art'
+import { HeroHeadline } from '@/components/strona_glowna/hero-headline'
 import type { Book } from '@/lib/dane/types'
 
 export function HeroSection({ featuredBook }: { featuredBook?: Book }) {

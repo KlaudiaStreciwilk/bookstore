@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ResetPasswordForm } from '@/components/auth/reset-password-form'
+import { ResetPasswordForm } from '@/components/logowanie/reset-password-form'
 
 export const metadata: Metadata = {
   title: 'Reset hasła — Książkarnia',

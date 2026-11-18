@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react'
-import { BookFilters } from '@/components/catalog/book-filters'
-import { BookGrid } from '@/components/catalog/book-grid'
+import { BookFilters } from '@/components/katalog/book-filters'
+import { BookGrid } from '@/components/katalog/book-grid'
 
 export function CatalogSection({ genres }: { genres: string[] }) {
   return (

@@ -3,8 +3,8 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Search } from 'lucide-react'
-import { FavoriteToggle, ShelfSelect, StarInput } from '@/components/book/book-controls'
-import { BookCover } from '@/components/catalog/book-cover'
+import { FavoriteToggle, ShelfSelect, StarInput } from '@/components/ksiazka/book-controls'
+import { BookCover } from '@/components/katalog/book-cover'
 import type { BookState } from '@/lib/panel/types'
 import type { Book } from '@/lib/dane/types'
 

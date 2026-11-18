@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Trash2 } from 'lucide-react'
-import { ActionButton, FavoriteToggle, ShelfSelect } from '@/components/book/book-controls'
+import { ActionButton, FavoriteToggle, ShelfSelect } from '@/components/ksiazka/book-controls'
 import { PanelBookRow, PanelEmpty, PanelHeading } from '@/components/panel/panel-parts'
 import { requireUser } from '@/lib/logowanie/session'
 import { setShelf } from '@/lib/panel/actions'

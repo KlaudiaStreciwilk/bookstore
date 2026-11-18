@@ -1,4 +1,4 @@
-import { FavoriteToggle } from '@/components/book/book-controls'
+import { FavoriteToggle } from '@/components/ksiazka/book-controls'
 import { PanelBookRow, PanelEmpty, PanelHeading } from '@/components/panel/panel-parts'
 import { requireUser } from '@/lib/logowanie/session'
 import { getBooksById, getUserBooks } from '@/lib/panel/data'

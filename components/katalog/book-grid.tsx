@@ -1,8 +1,8 @@
 'use client'
 
-import { BookCard } from '@/components/catalog/book-card'
-import { useCatalog } from '@/components/catalog/catalog-provider'
-import { EmptyState } from '@/components/catalog/empty-state'
+import { BookCard } from '@/components/katalog/book-card'
+import { useCatalog } from '@/components/katalog/catalog-provider'
+import { EmptyState } from '@/components/katalog/empty-state'
 import { Candle, Letters, SleepingCat } from '@/components/dekoracje/decor'
 import { Stagger } from '@/components/animacje/stagger'
 

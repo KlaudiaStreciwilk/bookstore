@@ -4,11 +4,11 @@ import { useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { Heart } from 'lucide-react'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
-import { BookCover } from '@/components/catalog/book-cover'
+import { BookCover } from '@/components/katalog/book-cover'
 import { snappySpring } from '@/components/animacje/springs'
 import { StaggerItem } from '@/components/animacje/stagger'
 import { Rating } from '@/components/wspolne/rating'
-import { setBookOrigin } from '@/lib/book-origin'
+import { setBookOrigin } from '@/components/ksiazka/book-origin'
 import type { Book } from '@/lib/dane/types'
 
 type BookCardProps = {

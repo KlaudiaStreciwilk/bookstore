@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ReviewCard } from '@/components/book/review-card'
+import { ReviewCard } from '@/components/ksiazka/review-card'
 import { PanelEmpty, PanelHeading } from '@/components/panel/panel-parts'
 import { ReviewComposer } from '@/components/panel/review-composer'
 import { requireUser } from '@/lib/logowanie/session'

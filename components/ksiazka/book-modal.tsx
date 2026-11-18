@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Reac
 import { useRouter } from 'next/navigation'
 import { X } from 'lucide-react'
 import { motion } from 'motion/react'
-import { BookViewer } from '@/components/book/book-viewer'
-import { clearBookOrigin, getBookOrigin } from '@/lib/book-origin'
+import { BookViewer } from '@/components/ksiazka/book-viewer'
+import { clearBookOrigin, getBookOrigin } from '@/components/ksiazka/book-origin'
 import type { RatingStats } from '@/lib/panel/types'
 import type { Book } from '@/lib/dane/types'
 

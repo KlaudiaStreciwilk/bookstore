@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { FavoriteToggle, ShelfSelect, StarInput } from '@/components/book/book-controls'
-import { ReviewCard, ReviewForm } from '@/components/book/review-card'
+import { FavoriteToggle, ShelfSelect, StarInput } from '@/components/ksiazka/book-controls'
+import { ReviewCard, ReviewForm } from '@/components/ksiazka/review-card'
 import { StarsDisplay } from '@/components/wspolne/rating'
 import { UserAvatar } from '@/components/wspolne/user-avatar'
 import type { User } from '@/lib/logowanie/types'

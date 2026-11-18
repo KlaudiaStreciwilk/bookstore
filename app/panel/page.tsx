@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { BookCheck, Heart, MessageSquareText, Star } from 'lucide-react'
-import { BookCover } from '@/components/catalog/book-cover'
+import { BookCover } from '@/components/katalog/book-cover'
 import { Greeting } from '@/components/panel/greeting'
 import { PanelSearch } from '@/components/panel/panel-search'
 import { ReadingGoal } from '@/components/panel/reading-goal'

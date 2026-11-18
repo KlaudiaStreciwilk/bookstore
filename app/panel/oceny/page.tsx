@@ -1,4 +1,4 @@
-import { ActionButton, StarInput } from '@/components/book/book-controls'
+import { ActionButton, StarInput } from '@/components/ksiazka/book-controls'
 import { PanelBookRow, PanelEmpty, PanelHeading } from '@/components/panel/panel-parts'
 import { requireUser } from '@/lib/logowanie/session'
 import { removeRating } from '@/lib/panel/actions'

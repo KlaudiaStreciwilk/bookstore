@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { Heart } from 'lucide-react'
-import { UserMenu } from '@/components/auth/user-menu'
+import { UserMenu } from '@/components/logowanie/user-menu'
 import { Brand } from '@/components/uklad/brand'
-import { useOptionalCatalog } from '@/components/catalog/catalog-provider'
+import { useOptionalCatalog } from '@/components/katalog/catalog-provider'
 import { ThemeToggle } from '@/components/uklad/theme-toggle'
 import type { User } from '@/lib/logowanie/types'
 

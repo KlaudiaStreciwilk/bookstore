@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Heart } from 'lucide-react'
 import { useAnimate, useReducedMotion } from 'motion/react'
-import { BookCover } from '@/components/catalog/book-cover'
+import { BookCover } from '@/components/katalog/book-cover'
 import { useSharedFavorites } from '@/components/dostawcy/favorites-provider'
 import { Rating } from '@/components/wspolne/rating'
 import { votesLabel } from '@/lib/panel/format'

@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
-import { ALL_AUTHORS, ALL_GENRES, ANY_RATING, ANY_YEAR, useCatalog } from '@/components/catalog/catalog-provider'
+import { ALL_AUTHORS, ALL_GENRES, ANY_RATING, ANY_YEAR, useCatalog } from '@/components/katalog/catalog-provider'
 
 const ratingOptions = [ANY_RATING, '4+', '4.5+']
 
