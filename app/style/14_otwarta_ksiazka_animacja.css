@@ -1,7 +1,7 @@
 /* Animacja otwierania ksiazki (kartkowanie stron). */
 /* Opened book: after the cover swings open, blank pages riffle from right to left; only then does the text fade in. */
 .book-flip-page { position: absolute; top: 1.5%; bottom: 1.5%; left: 50%; width: 49%; z-index: 1; border-radius: 0 6px 6px 0; pointer-events: none; opacity: 0; transform-origin: left center; transform: rotateY(0deg) translateZ(1px); background: linear-gradient(90deg, #CDBA94 0%, var(--paper) 9%, var(--paper) 86%, #E3D3B2 100%); box-shadow: 0 0 0 1px rgba(80,55,30,.12), 0 6px 14px rgba(0,0,0,.18); }
-.book-viewer[data-state="open"] .book-flip-page { animation: page-riffle .8s cubic-bezier(.45,.05,.3,1) both; animation-delay: calc(.55s + var(--page) * .12s); }
+.book-viewer[data-state="open"] .book-sheet-right > *, .book-viewer[data-state="open"] .book-leaf-back > * { animation: book-text-in .3s ease .8s forwards; }
 @keyframes page-riffle {
   0% { opacity: 0; transform: rotateY(0deg) translateZ(1px); }
   6% { opacity: 1; }
