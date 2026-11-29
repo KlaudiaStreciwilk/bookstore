@@ -72,7 +72,7 @@ export function BookViewer({ book, origin, closeRequested = false, onCloseComple
         // Scale around the cover's top-left corner so it lands exactly on the clicked card.
         flyer.style.transformOrigin = `${target.left - flyerRect.left}px ${target.top - flyerRect.top}px`
         flyer.style.transform = `translate(${start.x}px, ${start.y}px) scale(${start.scale})`
-        await animate(flyer, { x: [start.x, 0], y: [start.y, 0], scale: [start.scale, 1] }, { type: 'spring', stiffness: 160, damping: 24 })
+        await animate(flyer, { x: [start.x, 0], y: [start.y, 0], scale: [start.scale, 1] }, { duration: 0.4, ease: [0.4, 0, 0.2, 1] })
       } else if (!reduceMotion) {
         await wait(250)
       }
