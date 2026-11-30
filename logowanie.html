@@ -105,6 +105,29 @@
 
         <button class="przycisk" type="submit">Załóż konto</button>
         <p class="komunikat" role="status"></p>
+        <button class="link-przycisk" type="button" id="pokaz-kod">Masz już kod z maila? Wpisz go tutaj</button>
+      </form>
+
+      <!-- POTWIERDZENIE KODEM – pokazuje się zamiast rejestracji, po założeniu konta.
+           Kod wpisujesz w TEJ przeglądarce, więc nie ma znaczenia, gdzie otworzy się mail. -->
+      <form id="formularz-kodu" class="formularz ukryty" aria-labelledby="tytul-kodu">
+        <h2 id="tytul-kodu">Potwierdź e-mail</h2>
+        <p class="opis-formularza">Wysłaliśmy Ci maila z kodem. Wpisz go poniżej – nie musisz klikać linku.</p>
+
+        <div class="pole">
+          <label for="kod-email">E-mail</label>
+          <input id="kod-email" name="email" type="email" autocomplete="email" required maxlength="254">
+        </div>
+
+        <div class="pole">
+          <label for="kod">Kod z maila</label>
+          <input id="kod" name="kod" type="text" inputmode="numeric" autocomplete="one-time-code" required
+                 pattern="[0-9]{6,10}" maxlength="10" title="Same cyfry z maila (6–10 cyfr)">
+        </div>
+
+        <button class="przycisk" type="submit">Potwierdź i zaloguj</button>
+        <p class="komunikat" role="status"></p>
+        <button class="link-przycisk" type="button" id="pokaz-rejestracje">← Wróć do rejestracji</button>
       </form>
 
     </div>

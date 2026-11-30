@@ -1,5 +1,5 @@
 // ==========================================================
-// auth.js – logowanie, rejestracja, wylogowanie
+// auth.js – logowanie, rejestracja, potwierdzenie kodem, wylogowanie
 // Wczytywany na każdej stronie, bo przyciski w nagłówku
 // zależą od tego, czy ktoś jest zalogowany.
 // ==========================================================
@@ -34,6 +34,7 @@ function opisBledu(blad) {
   if (blad.code === 'email_not_confirmed') return 'Najpierw potwierdź adres e-mail: kliknij link w wiadomości od nas.';
   if (blad.code === 'user_already_exists') return 'To konto już istnieje. Zaloguj się.';
   if (blad.code === 'weak_password') return 'To hasło jest zbyt słabe. Wybierz trudniejsze.';
+  if (blad.code === 'otp_expired') return 'Kod jest nieprawidłowy albo wygasł. Sprawdź najnowszy mail.';
   if (blad.status === 429) return 'Zbyt wiele prób. Spróbuj ponownie za kilka minut.';
   return 'Coś poszło nie tak. Spróbuj ponownie za chwilę.';
 }
@@ -58,6 +59,7 @@ async function zaloguj(zdarzenie) {
   przycisk.disabled = false;
 
   if (error) {
+    console.error('Supabase:', error.code, error.message); // szczegóły w konsoli (F12)
     pokazKomunikat(komunikat, opisBledu(error), 'blad');
     return;
   }
@@ -96,14 +98,61 @@ async function zarejestruj(zdarzenie) {
   przycisk.disabled = false;
 
   if (error) {
+    console.error('Supabase:', error.code, error.message); // szczegóły w konsoli (F12)
     pokazKomunikat(komunikat, opisBledu(error), 'blad');
     return;
   }
 
-  // Bez sesji = Supabase wysłał mail z linkiem potwierdzającym
+  // Bez sesji = Supabase wysłał mail z kodem (i linkiem) potwierdzającym
   if (!data.session) {
+    const email = formularz.email.value.trim();
     formularz.reset();
-    pokazKomunikat(komunikat, 'Prawie gotowe! Sprawdź skrzynkę i kliknij link potwierdzający.', 'ok');
+    pokazFormularzKodu(email);
+    return;
+  }
+  window.location.href = 'panel.html';
+}
+
+
+// ---------- Potwierdzenie kodem z maila ----------
+// Dzięki kodowi nie ma znaczenia, w której przeglądarce otworzy się mail:
+// kod wpisujesz tutaj i logujesz się w TEJ przeglądarce.
+
+// Chowa rejestrację, pokazuje formularz kodu (z wpisanym e-mailem)
+function pokazFormularzKodu(email) {
+  document.querySelector('#formularz-rejestracji').classList.add('ukryty');
+  document.querySelector('#formularz-kodu').classList.remove('ukryty');
+  if (email) document.querySelector('#kod-email').value = email;
+  document.querySelector(email ? '#kod' : '#kod-email').focus();
+}
+
+// Odwrotnie: wraca do formularza rejestracji
+function pokazRejestracje() {
+  document.querySelector('#formularz-kodu').classList.add('ukryty');
+  document.querySelector('#formularz-rejestracji').classList.remove('ukryty');
+}
+
+// Sprawdza kod w Supabase; gdy jest dobry – mamy sesję i idziemy do panelu
+async function potwierdzKodem(zdarzenie) {
+  zdarzenie.preventDefault();
+  const formularz = zdarzenie.target;
+  const komunikat = formularz.querySelector('[role="status"]');
+  const przycisk = formularz.querySelector('button[type="submit"]');
+
+  przycisk.disabled = true;
+  pokazKomunikat(komunikat, 'Sprawdzam kod…');
+
+  const { error } = await baza.auth.verifyOtp({
+    email: formularz.email.value.trim(),
+    token: formularz.kod.value.trim(),
+    type: 'email',
+  });
+
+  przycisk.disabled = false;
+
+  if (error) {
+    console.error('Supabase:', error.code, error.message); // szczegóły w konsoli (F12)
+    pokazKomunikat(komunikat, opisBledu(error), 'blad');
     return;
   }
   window.location.href = 'panel.html';
@@ -134,6 +183,9 @@ async function startAuth() {
 
   formularzLogowania.addEventListener('submit', zaloguj);
   document.querySelector('#formularz-rejestracji').addEventListener('submit', zarejestruj);
+  document.querySelector('#formularz-kodu').addEventListener('submit', potwierdzKodem);
+  document.querySelector('#pokaz-kod').addEventListener('click', function () { pokazFormularzKodu(''); });
+  document.querySelector('#pokaz-rejestracje').addEventListener('click', pokazRejestracje);
 }
 
 startAuth();
