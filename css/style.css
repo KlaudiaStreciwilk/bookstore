@@ -1,0 +1,647 @@
+/* ==========================================================
+   Książkarnia – jeden plik ze stylami
+
+   Spis treści:
+    1. Zmienne: kolory, cienie, odstępy, zaokrąglenia
+    2. Podstawy
+    3. Przyciski
+    4. Nagłówek (pasek u góry)
+    5. Pudełka (wspólny wygląd ramek)
+    6. Karty książek i siatka
+    7. Książka miesiąca (strona główna)
+    8. Filtry (ksiazki.html)
+    9. Strona jednej książki
+   10. Formularze (logowanie)
+   11. Panel użytkownika
+   12. Stopka
+   13. Menu ☰ (do 960 px)
+   14. Tablety (do 800 px)
+   15. Telefony (do 560 px)
+
+   Jedyny efekt na stronie: po najechaniu myszką zmienia się
+   kolor lub cień. Bez animacji, przesuwania i powiększania.
+   ========================================================== */
+
+
+/* ---------- 1. Zmienne ---------- */
+
+/* Jasny motyw = kremowy papier */
+:root {
+  /* Kolory */
+  --tlo: #F3EADA;            /* kremowy papier – tło strony */
+  --karta: #FBF6EA;          /* jaśniejsza kartka – karty i pudełka */
+  --pole: #FFFDF7;           /* tło pól formularza */
+  --tekst: #23170E;          /* prawie czarny brąz */
+  --tekst-jasny: #57442F;    /* opisy, autorzy */
+  --linia: #DCCBAA;          /* cienkie ramki */
+  --zielen: #2F4A3A;         /* ciemna zieleń – główne przyciski */
+  --zielen-hover: #22382B;   /* ciemniejsza – po najechaniu */
+  --na-zieleni: #FBF3E4;     /* tekst na zielonym przycisku */
+  --mosiadz: #7A5A1E;        /* złoto/mosiądz – akcenty i linki */
+  --zloto: #C9A35A;          /* jasne złoto – podkreślenia */
+  --logo: #6B2230;           /* kot i napis w logo */
+  --blad: #8E2A31;
+
+  /* Cienie (delikatne, bez poświaty) */
+  --cien: 0 1px 3px rgba(60, 40, 20, 0.08), 0 4px 12px rgba(60, 40, 20, 0.06);
+  --cien-hover: 0 2px 6px rgba(60, 40, 20, 0.12), 0 10px 24px rgba(60, 40, 20, 0.12);
+
+  /* Odstępy – zawsze z tej listy, żeby wszystko było równe */
+  --odstep-xs: 0.25rem;
+  --odstep-s: 0.5rem;
+  --odstep-m: 1rem;
+  --odstep-l: 1.5rem;
+  --odstep-xl: 2.5rem;
+  --odstep-xxl: 4rem;
+
+  /* Zaokrąglenia rogów */
+  --promien: 8px;
+  --promien-duzy: 16px;
+  --promien-pigulka: 999px;
+
+  /* Szerokość treści i wysokość przycisków */
+  --szerokosc: 1140px;
+  --wysokosc-przycisku: 44px;
+
+  /* Mnożnik rozmiaru czcionki (zmieniany przyciskami A− / A+) */
+  --skala: 1;
+}
+
+/* Ciemny motyw = biblioteka nocą: ciemne tło, jasny tekst */
+:root[data-theme="dark"] {
+  --tlo: #17221B;
+  --karta: #1F2E25;
+  --pole: #17221B;
+  --tekst: #F2E8D3;
+  --tekst-jasny: #D6C7A8;
+  --linia: #3A5143;
+  --zielen: #D9B06A;         /* w nocy główne przyciski są mosiężne */
+  --zielen-hover: #E6C383;
+  --na-zieleni: #17221B;
+  --mosiadz: #D9B06A;
+  --zloto: #D9B06A;
+  --logo: #E2B65A;
+  --blad: #E8907F;
+
+  --cien: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --cien-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ---------- 2. Podstawy ---------- */
+* { box-sizing: border-box; }
+
+/* Cała strona liczy rozmiary w rem, więc zmiana tej jednej
+   wartości (--skala) powiększa wszystkie napisy naraz. */
+html { font-size: calc(100% * var(--skala)); }
+
+/* Stopka zawsze na dole ekranu, nawet na krótkiej stronie:
+   body to kolumna, a <main> zajmuje całe wolne miejsce */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: 'Lora', Georgia, serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  margin: 0 0 var(--odstep-s);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.15;
+}
+
+h1 { font-size: 2.75rem; }
+h2 { font-size: 2rem; }
+
+a { color: var(--mosiadz); }
+
+/* height: auto – obrazek zachowuje proporcje, mimo atrybutu height w HTML */
+img { display: block; max-width: 100%; height: auto; }
+
+/* Wyraźna ramka dla osób poruszających się klawiaturą */
+:focus-visible { outline: 3px solid var(--mosiadz); outline-offset: 2px; }
+
+.kontener {
+  width: min(var(--szerokosc), 100% - 2 * var(--odstep-m));
+  margin: 0 auto;
+}
+
+main { flex: 1; padding: var(--odstep-xl) 0 var(--odstep-xxl); }
+
+.ukryty { display: none !important; }
+
+/* Wstęp pod tytułem strony */
+.wstep { margin-bottom: var(--odstep-xl); }
+.wstep p { max-width: 60ch; margin: 0; color: var(--tekst-jasny); }
+
+/* Odstęp między dużymi sekcjami */
+.sekcja { margin-top: var(--odstep-xxl); }
+
+/* Mały napis nad tytułem, np. „KSIĄŻKA MIESIĄCA · LISTOPAD 2026” */
+.etykieta {
+  margin: 0 0 var(--odstep-s);
+  color: var(--mosiadz);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cytat {
+  margin: 0;
+  padding-left: var(--odstep-m);
+  border-left: 3px solid var(--zloto);
+  color: var(--tekst-jasny);
+  font-style: italic;
+}
+
+.komunikat { color: var(--tekst-jasny); }
+.komunikat:empty { display: none; }       /* pusty komunikat nie zajmuje miejsca */
+.komunikat-blad { color: var(--blad); }
+.komunikat-ok { color: var(--tekst); font-weight: 600; }
+
+
+/* ---------- 3. Przyciski ---------- */
+.przycisk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--wysokosc-przycisku);
+  padding: 0 var(--odstep-m);
+  border: 1px solid var(--zielen);
+  border-radius: var(--promien);
+  background: var(--zielen);
+  color: var(--na-zieleni);
+  font: 600 0.95rem 'Lora', Georgia, serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.przycisk:hover { border-color: var(--zielen-hover); background: var(--zielen-hover); }
+.przycisk:disabled { opacity: 0.6; cursor: default; }
+
+/* Przycisk „obrysowany” – mniej ważne akcje */
+.przycisk-jasny {
+  border-color: var(--linia);
+  background: transparent;
+  color: var(--tekst);
+}
+
+.przycisk-jasny:hover { border-color: var(--mosiadz); background: var(--karta); }
+
+/* Kwadratowe przyciski: motyw, A− / A+, ☰ */
+.przycisk-maly { min-width: var(--wysokosc-przycisku); padding: 0 var(--odstep-s); }
+
+/* Wybrana półka na stronie książki */
+.przycisk[aria-pressed="true"] {
+  border-color: var(--mosiadz);
+  background: var(--mosiadz);
+  color: var(--na-zieleni);
+}
+
+
+/* ---------- 4. Nagłówek (pasek przyklejony u góry) ---------- */
+.naglowek {
+  position: sticky;          /* zostaje na górze przy przewijaniu */
+  top: 0;
+  z-index: 10;               /* nad treścią strony */
+  border-bottom: 1px solid var(--linia);
+  background: var(--karta);
+}
+
+.naglowek-srodek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--odstep-s) var(--odstep-l);
+  padding: var(--odstep-s) 0;
+}
+
+/* Logo: kot (obrazek użyty jako maska, więc ma kolor motywu) + napis */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--logo);
+  text-decoration: none;
+}
+
+.logo-kot {
+  display: block;
+  width: 52px;
+  aspect-ratio: 361 / 360;
+  background-color: currentColor;
+  -webkit-mask: url('../img/logo.webp') center / contain no-repeat;
+  mask: url('../img/logo.webp') center / contain no-repeat;
+}
+
+.logo-napis {
+  font: 700 1.8rem/1 'Cormorant Garamond', Georgia, serif;
+  white-space: nowrap;
+}
+
+/* Na komputerze: linki obok logo, ustawienia po prawej */
+.menu-rozwijane {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-m);
+}
+
+.menu-linki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-linki a {
+  display: block;
+  padding: var(--odstep-s) 0.8rem;
+  border-bottom: 3px solid transparent;
+  color: var(--tekst);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-linki a:hover { color: var(--mosiadz); }
+
+/* Strona, na której jesteśmy – złota (nawigacja.js dodaje aria-current) */
+.menu-linki a[aria-current="page"] {
+  border-bottom-color: var(--zloto);
+  color: var(--mosiadz);
+}
+
+.ustawienia,
+.naglowek-prawo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ustawienia { margin-left: auto; }   /* dosuwa ☀ A− A+ do prawej */
+
+/* ☰ widać tylko na węższych ekranach (sekcja 13) */
+#przycisk-menu { display: none; }
+
+
+/* ---------- 5. Pudełka – wspólny wygląd ramek ---------- */
+.miesiac,
+.filtry,
+.formularz,
+.panel-listy > section {
+  padding: var(--odstep-xl);
+  border: 1px solid var(--linia);
+  border-radius: var(--promien-duzy);
+  background: var(--karta);
+  box-shadow: var(--cien);
+}
+
+
+/* ---------- 6. Karty książek i siatka ---------- */
+.siatka-ksiazek {
+  display: grid;
+  /* Tyle kolumn, ile się zmieści; każda co najmniej 220 px */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--odstep-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.karta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--odstep-m);
+  border: 1px solid var(--linia);
+  border-radius: var(--promien-duzy);
+  background: var(--karta);
+  box-shadow: var(--cien);
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+/* Po najechaniu: złota ramka i mocniejszy cień – bez ruchu */
+.karta:hover { border-color: var(--zloto); box-shadow: var(--cien-hover); }
+
+.okladka {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--promien);
+  background: var(--linia);   /* widać, zanim wczyta się obrazek */
+}
+
+/* Gatunek – mała „pigułka” nad tytułem */
+.gatunek {
+  align-self: flex-start;
+  margin-top: var(--odstep-m);
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien-pigulka);
+  color: var(--tekst-jasny);
+  font-size: 0.75rem;
+}
+
+.karta-tytul { margin: var(--odstep-s) 0 var(--odstep-xs); font-size: 1.4rem; }
+.karta-autor { margin: 0; color: var(--tekst-jasny); font-size: 0.9rem; }
+
+/* Ocena „★ 4,8” – złota gwiazdka */
+.ocena { color: var(--mosiadz); font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.karta .ocena { margin-top: var(--odstep-xs); }
+.ksiazka .ocena { margin-left: var(--odstep-s); font-size: 1rem; }
+
+/* Nagłówek sekcji: tytuł po lewej, przycisk po prawej */
+.sekcja-naglowek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--odstep-m);
+  margin-bottom: var(--odstep-l);
+}
+
+.sekcja-naglowek h2 { margin: 0; }
+
+
+/* ---------- 7. Książka miesiąca (strona główna) ---------- */
+
+/* Okładka po lewej, tekst po prawej */
+.miesiac-srodek {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--odstep-xl);
+  align-items: center;
+}
+
+.miesiac-okladka { box-shadow: var(--cien-hover); }
+.miesiac-tytul { font-size: 3rem; }
+.miesiac-tekst p { max-width: 60ch; }
+.miesiac .cytat { margin: var(--odstep-l) 0; }
+
+
+/* ---------- 8. Filtry (ksiazki.html) ---------- */
+.filtry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-l);
+  margin-bottom: var(--odstep-l);
+}
+
+/* Szukaj (szerokie) + Ocena + Sortuj obok siebie */
+.filtry-rzad {
+  display: grid;
+  grid-template-columns: 1fr 200px 220px;
+  gap: var(--odstep-m);
+}
+
+.gatunki { margin: 0; padding: 0; border: 0; }
+.gatunki legend { margin-bottom: var(--odstep-s); padding: 0; font-weight: 600; }
+
+.pigulki { display: flex; flex-wrap: wrap; gap: var(--odstep-s); }
+
+.pigulka {
+  min-height: 40px;
+  padding: 0 var(--odstep-m);
+  border: 1px solid var(--linia);
+  border-radius: var(--promien-pigulka);
+  background: var(--pole);
+  color: var(--tekst);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.pigulka:hover { border-color: var(--mosiadz); }
+
+/* Wybrany gatunek */
+.pigulka[aria-pressed="true"] {
+  border-color: var(--zielen);
+  background: var(--zielen);
+  color: var(--na-zieleni);
+}
+
+/* Licznik po lewej, „Wyczyść filtry” po prawej */
+.wynik-pasek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--odstep-m);
+  margin-bottom: var(--odstep-l);
+}
+
+.licznik { margin: 0; font-weight: 600; }
+
+.brak-wynikow {
+  padding: var(--odstep-xxl) var(--odstep-m);
+  border: 1px dashed var(--linia);
+  border-radius: var(--promien-duzy);
+  text-align: center;
+}
+
+.brak-wynikow p { color: var(--tekst-jasny); }
+
+
+/* ---------- 9. Strona jednej książki ---------- */
+.wstecz { display: inline-block; margin-bottom: var(--odstep-l); }
+
+.ksiazka {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--odstep-xl);
+  align-items: start;
+}
+
+.ksiazka .okladka { box-shadow: var(--cien-hover); }
+.ksiazka .karta-autor { font-size: 1.1rem; }
+.ksiazka .cytat { margin: var(--odstep-l) 0; font-size: 1.05rem; }
+.ksiazka-opis { max-width: 65ch; }
+
+.przyciski-polki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-s);
+  margin-top: var(--odstep-l);
+}
+
+
+/* ---------- 10. Formularze (logowanie i rejestracja) ---------- */
+.formularze {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--odstep-xl);
+  align-items: start;
+}
+
+.formularz { display: flex; flex-direction: column; gap: var(--odstep-m); }
+.formularz h1,
+.formularz h2 { margin: 0; font-size: 2rem; }   /* oba formularze mają równe tytuły */
+
+.pole { display: flex; flex-direction: column; gap: var(--odstep-xs); }
+.pole label { font-weight: 600; }
+
+.pole input,
+.pole select {
+  min-height: var(--wysokosc-przycisku);
+  padding: 0 0.75rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background: var(--pole);
+  color: var(--tekst);
+  font: inherit;
+}
+
+.pole input:hover,
+.pole select:hover { border-color: var(--mosiadz); }
+
+
+/* ---------- 11. Panel użytkownika ---------- */
+.panel-listy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--odstep-xl);
+  margin-top: var(--odstep-l);
+}
+
+.lista-polki { margin: 0; padding: 0; list-style: none; }
+
+.pozycja {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-m);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--linia);
+}
+
+.pozycja:last-child { border-bottom: 0; }
+.pozycja img { width: 56px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; }
+.pozycja-tekst { flex: 1; }
+.pozycja-tekst a { color: var(--tekst); font-weight: 600; }
+.pozycja-tekst a:hover { color: var(--mosiadz); }
+.pozycja-tekst p { margin: 0; color: var(--tekst-jasny); font-size: 0.9rem; }
+
+
+/* ---------- 12. Stopka ---------- */
+.stopka {
+  border-top: 1px solid var(--linia);
+  background: var(--karta);
+  color: var(--tekst-jasny);
+  font-size: 0.9rem;
+}
+
+.stopka-srodek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--odstep-m);
+  padding: var(--odstep-xl) 0;
+}
+
+.stopka-nazwa {
+  margin: 0;
+  color: var(--logo);
+  font: 700 1.5rem 'Cormorant Garamond', Georgia, serif;
+}
+
+.stopka-linki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-s) var(--odstep-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stopka-linki a { color: var(--tekst-jasny); }
+.stopka-linki a:hover { color: var(--mosiadz); }
+.stopka-prawa { margin: 0; }
+
+
+/* ---------- 13. Menu ☰ (do 960 px) ---------- */
+@media (max-width: 960px) {
+  /* ☰ po lewej, tuż przy logo; Zaloguj / Wyloguj dosunięte do prawej */
+  #przycisk-menu { display: inline-flex; }
+  .naglowek-srodek { column-gap: 0.75rem; }
+  .naglowek-prawo { margin-left: auto; }
+
+  /* Menu schowane, dopóki nie klikniesz ☰ */
+  .menu-rozwijane {
+    display: none;
+    order: 3;                /* pod logo i przyciskami */
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: var(--odstep-m);
+  }
+  .menu-rozwijane.otwarte { display: flex; }
+  .ustawienia { margin-left: 0; }
+
+  .menu-linki { flex-direction: column; margin: 0; }
+  .menu-linki a {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--linia);
+    border-left: 3px solid transparent;
+  }
+  .menu-linki a[aria-current="page"] { border-bottom-color: var(--linia); border-left-color: var(--zloto); }
+}
+
+
+/* ---------- 14. Tablety (do 800 px) ---------- */
+@media (max-width: 800px) {
+  h1 { font-size: 2.25rem; }
+
+  .miesiac,
+  .filtry,
+  .formularz,
+  .panel-listy > section { padding: var(--odstep-l); }
+
+  .miesiac-srodek,
+  .ksiazka { grid-template-columns: 200px 1fr; gap: var(--odstep-l); }
+  .miesiac-tytul { font-size: 2.4rem; }
+
+  .formularze,
+  .panel-listy { grid-template-columns: 1fr; }
+
+  .filtry-rzad { grid-template-columns: 1fr 1fr; }
+  .pole-szukaj { grid-column: 1 / -1; }
+}
+
+
+/* ---------- 15. Telefony (do 560 px) ---------- */
+@media (max-width: 560px) {
+  :root { --odstep-xl: 1.75rem; --odstep-xxl: 2.75rem; }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.7rem; }
+
+  .logo-kot { width: 40px; }
+  .logo-napis { font-size: 1.45rem; }
+
+  .miesiac,
+  .filtry,
+  .formularz,
+  .panel-listy > section { padding: var(--odstep-m); }
+
+  /* Okładka nad tekstem */
+  .miesiac-srodek,
+  .ksiazka { grid-template-columns: 1fr; }
+  .miesiac-okladka,
+  .ksiazka .okladka { max-width: 210px; margin: 0 auto; }
+  .miesiac-tytul { font-size: 2.1rem; }
+
+  .filtry-rzad { grid-template-columns: 1fr; }
+
+  /* Dwie karty obok siebie */
+  .siatka-ksiazek { grid-template-columns: repeat(2, 1fr); gap: var(--odstep-m); }
+  .karta { padding: var(--odstep-s); }
+  .karta-tytul { font-size: 1.15rem; }
+}

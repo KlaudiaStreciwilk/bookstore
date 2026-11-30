@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mój panel – Książkarnia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+
+  <script src="js/main.js"></script>
+  <script defer src="js/nawigacja.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/supabase.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/panel.js"></script>
+</head>
+<body>
+  <header class="naglowek">
+    <div class="kontener naglowek-srodek">
+      <!-- ☰ widać tylko na telefonie i tablecie; stoi po lewej, przed logo -->
+      <button class="przycisk przycisk-jasny przycisk-maly" id="przycisk-menu" type="button"
+              aria-label="Menu" aria-expanded="false" aria-controls="menu-rozwijane">☰</button>
+
+      <a class="logo" href="index.html" aria-label="Książkarnia – strona główna">
+        <span class="logo-kot" aria-hidden="true"></span>
+        <span class="logo-napis" aria-hidden="true">KSiążkarnia</span>
+      </a>
+
+      <!-- Na telefonie ta część chowa się pod przyciskiem ☰ -->
+      <div id="menu-rozwijane" class="menu-rozwijane">
+        <nav aria-label="Menu główne">
+          <ul class="menu-linki">
+            <li><a href="index.html">Strona główna</a></li>
+            <li><a href="ksiazki.html">Książki</a></li>
+            <li><a href="ksiazka-miesiaca.html">Książka miesiąca</a></li>
+            <li><a href="panel.html">Mój panel</a></li>
+          </ul>
+        </nav>
+
+        <div class="ustawienia" role="group" aria-label="Ustawienia wyglądu">
+          <button class="przycisk przycisk-jasny przycisk-maly" id="przycisk-motywu" type="button" aria-label="Zmień motyw">☀</button>
+          <button class="przycisk przycisk-jasny przycisk-maly" id="czcionka-mniejsza" type="button" aria-label="Mniejsza czcionka">A−</button>
+          <button class="przycisk przycisk-jasny przycisk-maly" id="czcionka-wieksza" type="button" aria-label="Większa czcionka">A+</button>
+        </div>
+      </div>
+
+      <!-- Zaloguj / Wyloguj – zawsze widoczne, także na telefonie -->
+      <div class="naglowek-prawo">
+        <a class="przycisk tylko-gosc" href="logowanie.html">Zaloguj</a>
+        <button class="przycisk przycisk-jasny tylko-zalogowany ukryty" id="przycisk-wyloguj" type="button">Wyloguj</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="kontener">
+    <h1 id="powitanie">Mój panel</h1>
+    <p id="komunikat" class="komunikat" role="status">Wczytuję Twoje półki…</p>
+
+    <div class="panel-listy">
+      <section aria-labelledby="tytul-przeczytane">
+        <h2 id="tytul-przeczytane">Przeczytane</h2>
+        <ul id="lista-przeczytane" class="lista-polki"></ul>
+      </section>
+
+      <section aria-labelledby="tytul-chce">
+        <h2 id="tytul-chce">Chcę przeczytać</h2>
+        <ul id="lista-chce" class="lista-polki"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="stopka">
+    <div class="kontener stopka-srodek">
+      <p class="stopka-nazwa">KSiążkarnia</p>
+      <nav aria-label="Linki w stopce">
+        <ul class="stopka-linki">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="ksiazki.html">Książki</a></li>
+          <li><a href="ksiazka-miesiaca.html">Książka miesiąca</a></li>
+          <li><a href="panel.html">Mój panel</a></li>
+          <li><a href="logowanie.html">Logowanie</a></li>
+        </ul>
+      </nav>
+      <p class="stopka-prawa">© 2026 Książkarnia</p>
+    </div>
+  </footer>
+</body>
+</html>

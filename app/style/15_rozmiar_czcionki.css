@@ -1,9 +1,0 @@
-/* Przyciski zmiany rozmiaru tekstu (A-/A+). */
-/* Text size controls: fixed size on purpose, so the bar never moves while text grows. */
-.font-size-controls { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: 0 12px 30px var(--shadow); }
-.font-size-button, .font-size-value { min-width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-family: var(--font-display-stack); font-size: 20px; font-weight: 700; cursor: pointer; transition: background .15s ease; }
-.font-size-button-large { font-size: 26px; }
-.font-size-value { min-width: 64px; padding: 0 8px; font-family: var(--font-body-stack); font-size: 14px; }
-.font-size-button:hover:not(:disabled), .font-size-value:hover:not(:disabled) { background: var(--bg-elev); }
-.font-size-button:disabled { opacity: .35; cursor: not-allowed; }
-.font-size-value:disabled { cursor: default; }
