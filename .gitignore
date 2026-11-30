@@ -1,23 +1,10 @@
-# v0 sandbox internal files
-__v0_runtime_loader.js
-__v0_devtools.tsx
-__v0_jsx-dev-runtime.ts
-.snowflake/
-.design-cache/
-.v0-trash/
-.vercel/
-
-# Environment variables (never commit any secrets)
+# Pliki z ustawieniami lokalnymi (nigdy nie wysyłaj ich do repozytorium)
 .env
 .env.*
-!.env.example
 
-# Common ignores
-node_modules
-.next/
+# Śmieci systemowe
 .DS_Store
-test-results/
-playwright-report/
+Thumbs.db
 
-# npm lockfile: this project uses pnpm, keep only pnpm-lock.yaml
-package-lock.json
+# Archiwa
+*.zip
