@@ -1,7 +1,7 @@
 // ==========================================================
 // ksiazki.js – wczytywanie i wyświetlanie książek
 //   index.html            → książka miesiąca (skrót) + najnowsze
-//   ksiazka.html          → jedna książka + przyciski półki
+//   ksiazka.html          → jedna książka + przyciski półki (+ recenzje z recenzje.js)
 //   ksiazka-miesiaca.html → to samo co wyżej, dla książki miesiąca
 //   ksiazki.html          → używa stąd pobierzKsiazki() i kartaKsiazki()
 // ==========================================================
@@ -172,6 +172,7 @@ async function pokazPrzyciskiPolki(slug) {
 
   if (!uzytkownik) {
     miejsce.innerHTML = '<p><a href="logowanie.html">Zaloguj się</a>, aby dodać tę książkę na swoją półkę.</p>';
+    pokazRecenzje(slug, null, null); // z recenzje.js
     return;
   }
 
@@ -187,6 +188,7 @@ async function pokazPrzyciskiPolki(slug) {
     '</div><p id="polka-komunikat" class="komunikat" role="status"></p>';
 
   zaznaczPolke(obecnyStatus);
+  pokazRecenzje(slug, uzytkownik, obecnyStatus); // z recenzje.js
 
   miejsce.querySelectorAll('[data-status]').forEach(function (przycisk) {
     przycisk.addEventListener('click', async function () {
@@ -196,6 +198,7 @@ async function pokazPrzyciskiPolki(slug) {
       if (udalo) {
         obecnyStatus = nowyStatus;
         zaznaczPolke(obecnyStatus);
+        pokazRecenzje(slug, uzytkownik, obecnyStatus); // „Przeczytana” odblokowuje ocenę
       }
     });
   });

@@ -17,6 +17,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="js/supabase.js"></script>
   <script defer src="js/auth.js"></script>
+  <script defer src="js/recenzje.js"></script>
   <script defer src="js/ksiazki.js"></script>
 </head>
 <body>
@@ -63,6 +64,16 @@
     <p id="komunikat" class="komunikat" role="status">Wczytuję książkę miesiąca…</p>
     <!-- data-miesiaca: ksiazki.js pobierze książkę miesiąca zamiast numeru z adresu -->
     <article id="ksiazka" class="ksiazka" data-miesiaca></article>
+
+    <!-- RECENZJE – recenzje.js wstawi średnią, formularz oceny i listę -->
+    <section id="recenzje" class="sekcja recenzje ukryty" aria-labelledby="tytul-recenzji">
+      <div class="sekcja-naglowek">
+        <h2 id="tytul-recenzji">Recenzje czytelników</h2>
+        <p id="srednia" class="srednia"></p>
+      </div>
+      <div id="moja-recenzja"></div>
+      <ul id="lista-recenzji" class="lista-recenzji"></ul>
+    </section>
   </main>
 
   <footer class="stopka">

@@ -79,6 +79,16 @@ function oczysc(tekst) {
     .replaceAll("'", '&#39;');
 }
 
+// Polska odmiana po liczbie, np. odmiana(5, 'recenzja', 'recenzje', 'recenzji') → 'recenzji'
+//   jedna: dla 1;  kilka: 2–4, 22–24…;  wiele: 0, 5–21, 25…
+function odmiana(liczba, jedna, kilka, wiele) {
+  if (liczba === 1) return jedna;
+  const jednosci = liczba % 10;
+  const dziesiatki = liczba % 100;
+  if (jednosci >= 2 && jednosci <= 4 && (dziesiatki < 12 || dziesiatki > 14)) return kilka;
+  return wiele;
+}
+
 // Pokazuje tekst w akapicie z komunikatem.
 // rodzaj: 'blad' (czerwony), 'ok' (pogrubiony) albo nic
 function pokazKomunikat(element, tekst, rodzaj) {

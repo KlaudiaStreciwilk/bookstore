@@ -17,6 +17,7 @@ Konta i półki użytkowników oraz lista książek są w Supabase.
 /js/auth.js        – logowanie, rejestracja, wylogowanie, przyciski w nagłówku
 /js/ksiazki.js     – karty książek, książka miesiąca, strona książki, przyciski półki
 /js/filtry.js      – wyszukiwanie, filtr gatunku i oceny, sortowanie (strona ksiazki.html)
+/js/recenzje.js    – recenzje: średnia gwiazdek, lista, formularz oceny (strona książki, panel)
 /js/panel.js       – panel użytkownika
 /img/logo.webp     – kot z logo (kolor nadaje CSS)
 /img/okladki/      – okładki .webp (adres każdej jest w tabeli books)
@@ -36,6 +37,7 @@ Są wpisane w każdym pliku HTML osobno (tak samo). Zmieniasz link w menu → zm
 |---|---|---|
 | `books` | książki: tytuł, autor, gatunek, rok, ocena (`rating`, 1–5), opis, krótki opis, cytat, `cover_url`, `is_book_of_month` | czytać: każdy; zmieniać: tylko Ty w panelu Supabase |
 | `user_books` | `book_id` (= `slug` książki) i `status`: `read` / `want_to_read` | każdy tylko swoje wiersze |
+| `reviews` | recenzje: `book_id` (= slug), `stars` (1–5), `body` (tekst), `user_id` albo `author_name` (przykładowe) | czytać: każdy; dodać: tylko właściciel i tylko książkę z półki „Przeczytane” |
 | `profiles` | nazwa użytkownika (tworzona automatycznie przy rejestracji) | czytać: każdy; zmieniać: właściciel |
 
 ## Jak zmienić książkę miesiąca

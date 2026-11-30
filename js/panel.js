@@ -2,12 +2,17 @@
 // panel.js – panel użytkownika: dwie półki
 //   „Przeczytane”      (status 'read')
 //   „Chcę przeczytać”  (status 'want_to_read')
+// Przy przeczytanych: Twoja ocena (gwiazdki) albo link „Oceń”.
 // ==========================================================
+
+// Id zalogowanej osoby (ustawiane w startPanelu)
+let idUzytkownika = null;
 
 
 // Pobiera książki z półek zalogowanej osoby.
 // Krok 1: z user_books bierzemy slug i status (RLS zwraca tylko nasze wiersze).
 // Krok 2: z books bierzemy tytuły i okładki tych książek.
+// Krok 3: z reviews bierzemy nasze gwiazdki.
 async function pobierzPolki() {
   const { data: wpisy, error } = await baza
     .from('user_books')
@@ -26,13 +31,31 @@ async function pobierzPolki() {
 
   if (blad) throw blad;
 
-  // Łączymy: do każdego wpisu dokładamy dane jego książki
+  // Recenzje są publiczne, więc filtrujemy po swoim id
+  const { data: oceny, error: bladOcen } = await baza
+    .from('reviews')
+    .select('book_id, stars')
+    .eq('user_id', idUzytkownika);
+
+  if (bladOcen) throw bladOcen;
+
+  // Łączymy: do każdego wpisu dokładamy dane jego książki i naszą ocenę
   return wpisy
     .map(function (wpis) {
       const ksiazka = ksiazki.find(function (k) { return k.slug === wpis.book_id; });
-      return ksiazka ? { ...ksiazka, status: wpis.status } : null;
+      const ocena = oceny.find(function (o) { return o.book_id === wpis.book_id; });
+      return ksiazka ? { ...ksiazka, status: wpis.status, mojaOcena: ocena ? ocena.stars : null } : null;
     })
     .filter(Boolean); // pomijamy książki, których nie ma już w bazie
+}
+
+// Przy przeczytanej książce: gwiazdki (gwiazdki() z recenzje.js) albo link do oceny
+function ocenaWPanelu(ksiazka) {
+  if (ksiazka.status !== 'read') return '';
+  if (ksiazka.mojaOcena) {
+    return `<p class="gwiazdki" aria-label="Twoja ocena: ${ksiazka.mojaOcena} na 5">${gwiazdki(ksiazka.mojaOcena)}</p>`;
+  }
+  return `<p><a href="ksiazka.html?id=${ksiazka.id}#recenzje">Oceń →</a></p>`;
 }
 
 // Zwraca HTML jednej pozycji na liście
@@ -43,6 +66,7 @@ function pozycjaPolki(ksiazka) {
       <div class="pozycja-tekst">
         <a href="ksiazka.html?id=${ksiazka.id}">${oczysc(ksiazka.title)}</a>
         <p>${oczysc(ksiazka.author)}</p>
+        ${ocenaWPanelu(ksiazka)}
       </div>
       <button class="przycisk przycisk-jasny" type="button" data-usun="${oczysc(ksiazka.slug)}"
               aria-label="Usuń z półki: ${oczysc(ksiazka.title)}">Usuń</button>
@@ -94,6 +118,7 @@ async function startPanelu() {
     return;
   }
 
+  idUzytkownika = uzytkownik.id;
   const imie = uzytkownik.user_metadata.display_name || uzytkownik.email;
   document.querySelector('#powitanie').textContent = 'Witaj, ' + imie + '!';
 

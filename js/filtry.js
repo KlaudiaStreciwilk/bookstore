@@ -36,15 +36,6 @@ function nazwisko(autor) {
   return autor.split(' ').pop();
 }
 
-// Poprawna odmiana: 1 książkę, 2 książki, 5 książek
-function odmianaKsiazek(liczba) {
-  if (liczba === 1) return 'książkę';
-  const jednosci = liczba % 10;
-  const dziesiatki = liczba % 100;
-  if (jednosci >= 2 && jednosci <= 4 && (dziesiatki < 12 || dziesiatki > 14)) return 'książki';
-  return 'książek';
-}
-
 
 // ---------- Filtrowanie i sortowanie ----------
 
@@ -74,7 +65,7 @@ function pokazWyniki() {
 
   document.querySelector('#lista-ksiazek').innerHTML = wyniki.map(kartaKsiazki).join('');
   document.querySelector('#licznik').textContent =
-    'Znaleziono: ' + wyniki.length + ' ' + odmianaKsiazek(wyniki.length);
+    'Znaleziono: ' + wyniki.length + ' ' + odmiana(wyniki.length, 'książkę', 'książki', 'książek'); // odmiana() z main.js
   document.querySelector('#brak-wynikow').classList.toggle('ukryty', wyniki.length > 0);
 }
 

@@ -10,7 +10,7 @@
     6. Karty książek i siatka
     7. Książka miesiąca (strona główna)
     8. Filtry (ksiazki.html)
-    9. Strona jednej książki
+    9. Strona jednej książki + recenzje
    10. Formularze (logowanie)
    11. Panel użytkownika
    12. Stopka
@@ -473,6 +473,90 @@ main { flex: 1; padding: var(--odstep-xl) 0 var(--odstep-xxl); }
 }
 
 
+/* ---------- Recenzje (strona książki) ---------- */
+.recenzje { scroll-margin-top: 100px; }   /* przy przewijaniu do #recenzje nie chowa się pod paskiem */
+
+.srednia { margin: 0; color: var(--mosiadz); font-size: 1.1rem; font-weight: 600; }
+
+#moja-recenzja { margin-bottom: var(--odstep-xl); }
+.podpowiedz { color: var(--tekst-jasny); }
+
+.lista-recenzji {
+  display: grid;
+  gap: var(--odstep-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recenzja {
+  padding: var(--odstep-l);
+  border: 1px solid var(--linia);
+  border-radius: var(--promien-duzy);
+  background: var(--karta);
+}
+
+/* Własna recenzja – złota ramka */
+.recenzja-moja { border-color: var(--zloto); }
+
+.recenzja-gora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--odstep-s);
+}
+
+.recenzja-data { margin: 0; color: var(--tekst-jasny); font-size: 0.85rem; }
+.recenzja-tekst { margin: var(--odstep-s) 0 0; max-width: 70ch; }
+
+.gwiazdki { color: var(--mosiadz); font-size: 1.1rem; letter-spacing: 0.1em; white-space: nowrap; }
+
+/* Wybór gwiazdek w formularzu: kółka radio są schowane, widać same gwiazdki */
+.wybor-gwiazdek { margin: 0; padding: 0; border: 0; }
+.wybor-gwiazdek legend { margin-bottom: var(--odstep-xs); padding: 0; font-weight: 600; }
+.gwiazdki-rzad { display: flex; gap: var(--odstep-xs); }
+
+.gwiazdka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wysokosc-przycisku);
+  height: var(--wysokosc-przycisku);
+  color: var(--linia);         /* zgaszona */
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.gwiazdka:hover,
+.gwiazdka.zapalona { color: var(--zloto); }
+
+/* Ramka fokusa na gwiazdce, gdy wybierasz strzałkami z klawiatury */
+.gwiazdka:has(input:focus-visible) { outline: 3px solid var(--mosiadz); outline-offset: 2px; border-radius: var(--promien); }
+
+/* Ukrywa element dla oczu, ale czytnik ekranu go przeczyta */
+.gwiazdka input,
+.tylko-czytnik {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pole textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background: var(--pole);
+  color: var(--tekst);
+  font: inherit;
+  resize: vertical;
+}
+
+.pole textarea:hover { border-color: var(--mosiadz); }
+
 /* ---------- 10. Formularze (logowanie i rejestracja) ---------- */
 .formularze {
   display: grid;
@@ -484,6 +568,7 @@ main { flex: 1; padding: var(--odstep-xl) 0 var(--odstep-xxl); }
 .formularz { display: flex; flex-direction: column; gap: var(--odstep-m); }
 .formularz h1,
 .formularz h2 { margin: 0; font-size: 2rem; }   /* oba formularze mają równe tytuły */
+.formularz h3 { margin: 0; font-size: 1.6rem; }  /* „Oceń tę książkę” */
 .opis-formularza { margin: 0; color: var(--tekst-jasny); }
 
 /* Przycisk, który wygląda jak zwykły link (np. „Masz już kod z maila?”) */
