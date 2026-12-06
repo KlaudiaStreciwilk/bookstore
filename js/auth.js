@@ -6,7 +6,7 @@
 
 
 // Zwraca zalogowanego użytkownika albo null.
-// Supabase pamięta sesję w localStorage przeglądarki.
+// Supabase pamięta sesję w sessionStorage karty (patrz supabase.js).
 async function pobierzUzytkownika() {
   const { data } = await baza.auth.getSession();
   return data.session ? data.session.user : null;
@@ -32,7 +32,6 @@ async function wyloguj() {
 function opisBledu(blad) {
   if (blad.code === 'invalid_credentials') return 'Nieprawidłowy e-mail lub hasło.';
   if (blad.code === 'email_not_confirmed') return 'Najpierw potwierdź adres e-mail: kliknij link w wiadomości od nas.';
-  if (blad.code === 'user_already_exists') return 'To konto już istnieje. Zaloguj się.';
   if (blad.code === 'weak_password') return 'To hasło jest zbyt słabe. Wybierz trudniejsze.';
   if (blad.code === 'otp_expired') return 'Kod jest nieprawidłowy albo wygasł. Sprawdź najnowszy mail.';
   if (blad.status === 429) return 'Zbyt wiele prób. Spróbuj ponownie za kilka minut.';
@@ -97,14 +96,20 @@ async function zarejestruj(zdarzenie) {
 
   przycisk.disabled = false;
 
-  if (error) {
+  // Zajęty e-mail traktujemy tak samo jak nowy (audyt A7): strona nie może
+  // zdradzać, czy ktoś ma u nas konto. Przy włączonym potwierdzaniu e-maili
+  // Supabase sam nie zwraca tu błędu – to zabezpieczenie na wypadek zmiany ustawień.
+  const zajetyEmail = error && error.code === 'user_already_exists';
+
+  if (error && !zajetyEmail) {
     console.error('Supabase:', error.code, error.message); // szczegóły w konsoli (F12)
     pokazKomunikat(komunikat, opisBledu(error), 'blad');
     return;
   }
 
-  // Bez sesji = Supabase wysłał mail z kodem (i linkiem) potwierdzającym
-  if (!data.session) {
+  // Bez sesji = Supabase wysłał mail z kodem (i linkiem) potwierdzającym.
+  // Ten sam ekran („Wysłaliśmy Ci maila z kodem”) widzi osoba z zajętym adresem.
+  if (zajetyEmail || !data.session) {
     const email = formularz.email.value.trim();
     formularz.reset();
     pokazFormularzKodu(email);

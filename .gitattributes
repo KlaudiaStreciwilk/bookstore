@@ -1,0 +1,7 @@
+# Pliki sprawdzane atrybutem integrity (SRI) muszą mieć dokładnie te same bajty
+# na każdym komputerze. Git na Windowsie (core.autocrlf=true) zamieniłby LF na CRLF,
+# hash przestałby się zgadzać i przeglądarka zablokowałaby skrypt.
+js/vendor/** -text
+
+# Czcionki to pliki binarne
+*.woff2 binary

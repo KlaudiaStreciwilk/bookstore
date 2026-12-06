@@ -1,0 +1,13 @@
+{
+  "name": "ksiazkarnia-testy-bezpieczenstwa",
+  "private": true,
+  "type": "module",
+  "description": "Automatyczne testy bezpieczeństwa KSiążkarni (audyt A13)",
+  "scripts": {
+    "test:baza": "node test-bezpieczenstwa.mjs",
+    "test:serwer": "node test-serwera.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  }
+}

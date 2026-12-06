@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Polityka bezpieczeństwa treści (audyt A2): wszystko tylko z naszego serwera + API Supabase -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' http://127.0.0.1:54321 http://localhost:54321 https://dfpfeobhychuzbziqgsw.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Książkarnia – księgarnia dla miłośników książek</title>
   <meta name="description" content="Książkarnia – wybrane książki z opisami i cytatami. Twórz własne półki: przeczytane i chcę przeczytać.">
 
-  <!-- Czcionki: Cormorant Garamond (logo, nagłówki) i Lora (tekst) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+  <!-- Czcionki: Cormorant Garamond (logo, nagłówki) i Lora (tekst) – z naszego serwera (audyt A12) -->
+  <link rel="stylesheet" href="css/czcionki.css">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/logo.webp" type="image/webp">
@@ -18,7 +19,9 @@
   <script src="js/main.js"></script>
   <script defer src="js/nawigacja.js"></script>
   <!-- Reszta z "defer": wykona się po wczytaniu HTML, w tej kolejności -->
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- supabase-js 2.120.0 z naszego serwera; integrity = skrót SHA-384 pliku (audyt A1) -->
+  <script defer src="js/vendor/supabase-js-2.120.0.min.js"
+          integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
   <script defer src="js/supabase.js"></script>
   <script defer src="js/auth.js"></script>
   <script defer src="js/ksiazki.js"></script>

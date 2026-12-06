@@ -19,13 +19,17 @@ function dataPoPolsku(tekstDaty) {
   return new Date(tekstDaty).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
+// Ile najnowszych recenzji pokazujemy pod książką
+const LIMIT_RECENZJI = 50;
+
 // Pobiera recenzje jednej książki (najnowsze pierwsze) razem z nazwą autora z profiles
 async function pobierzRecenzje(slug) {
   const { data, error } = await baza
     .from('reviews')
     .select('user_id, author_name, stars, body, created_at, profiles(display_name)')
     .eq('book_id', slug)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .limit(LIMIT_RECENZJI); // audyt A11: nigdy nie pobieramy „wszystkiego naraz”
 
   if (error) throw error;
   return data;

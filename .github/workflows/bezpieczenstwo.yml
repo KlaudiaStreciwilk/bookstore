@@ -1,0 +1,98 @@
+# ==========================================================================
+# Testy bezpieczeństwa przy każdym pushu i pull requeście (audyt A13).
+# Jeśli którykolwiek atak przejdzie albo wróci stara podatność,
+# zadanie kończy się błędem i zmiana nie powinna zostać scalona.
+# ==========================================================================
+name: Testy bezpieczeństwa
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sekrety:
+    name: Sekrety w historii (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # cała historia, nie tylko ostatni commit
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  zaleznosci:
+    name: Znane podatności w zależnościach (npm audit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: testy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+
+  baza-i-serwer:
+    name: Ataki na API (RLS) i konfiguracja serwera
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Lokalny Supabase z naszymi migracjami
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,supavisor
+
+      - name: Adres i klucze lokalnej instancji
+        run: |
+          supabase status -o env | sed -E 's/^([A-Z_]+)="(.*)"$/\1=\2/' > supabase.env
+          set -a; . ./supabase.env; set +a
+          echo "SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "SUPABASE_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          echo "SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+          rm supabase.env
+
+      - name: Losowe hasła kont testowych (nie ma ich w repozytorium)
+        run: |
+          for N in A B; do
+            HASLO="$(openssl rand -base64 18)1a"
+            echo "::add-mask::$HASLO"
+            echo "${N}_HASLO=$HASLO" >> "$GITHUB_ENV"
+          done
+          echo "A_EMAIL=a@test.pl" >> "$GITHUB_ENV"
+          echo "B_EMAIL=b@test.pl" >> "$GITHUB_ENV"
+
+      - name: Zależności testów
+        working-directory: testy
+        run: npm ci
+
+      - name: Konta testowe
+        working-directory: testy
+        run: node przygotuj-konta.mjs
+
+      - name: Ataki na API Supabase (oczekiwane – wszystkie zablokowane)
+        working-directory: testy
+        run: node test-bezpieczenstwa.mjs
+
+      - name: Strona w nginx z naszą konfiguracją
+        run: |
+          docker run -d --name ksiazkarnia -p 8080:80 \
+            -v "$PWD:/usr/share/nginx/html:ro" \
+            -v "$PWD/serwer/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+            nginx:alpine
+          sleep 2
+
+      - name: Nagłówki, ukryte pliki, limit żądań
+        working-directory: testy
+        run: node test-serwera.mjs

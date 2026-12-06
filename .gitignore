@@ -8,3 +8,12 @@ Thumbs.db
 
 # Archiwa
 *.zip
+
+# Zależności testów (instaluje je npm ci)
+node_modules/
+
+# Raporty z narzędzi (ZAP, Semgrep, Gitleaks) – trafiają do sprawozdania, nie do repozytorium
+*-ZAP-Report-*
+raporty/
+
+supabase/snippets/

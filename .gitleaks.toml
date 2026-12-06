@@ -1,0 +1,20 @@
+# Konfiguracja Gitleaks: domyślne reguły + znaleziska ocenione w audycie z 1.12.2026.
+# Każdy wpis poniżej ma uzasadnienie – nowe znaleziska nadal zatrzymują CI.
+title = "KSiążkarnia – Gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ocenione znaleziska z audytu (sprawozdanie, A14 i klucz anon)"
+regexTarget = "match"
+regexes = [
+  # Publiczny klucz anon projektu (rola "anon" w JWT) – z założenia jest w przeglądarce, dane chroni RLS.
+  '''eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmcGZlb2JoeWNodXpiemlxZ3N3Iiwicm9sZSI6ImFub24i''',
+  # Domyślny klucz publishable LOKALNEJ instancji Supabase CLI (taki sam na każdym komputerze).
+  '''sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH''',
+  # A14: hasło jednorazowych kont testowych z e2e/panel.spec.ts (commity 3bf8eec–e1764bb).
+  # Plik usunięty 30.11.2026, hasło nie chroni żadnego konta. Historii nie przepisujemy
+  # (wymagałoby to force-push na wspólnym repozytorium).
+  '''tajne-haslo-123''',
+]

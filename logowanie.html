@@ -3,18 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Polityka bezpieczeństwa treści (audyt A2): wszystko tylko z naszego serwera + API Supabase -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' http://127.0.0.1:54321 http://localhost:54321 https://dfpfeobhychuzbziqgsw.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Logowanie i rejestracja – Książkarnia</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+  <!-- Czcionki: Cormorant Garamond (logo, nagłówki) i Lora (tekst) – z naszego serwera (audyt A12) -->
+  <link rel="stylesheet" href="css/czcionki.css">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/logo.webp" type="image/webp">
 
   <script src="js/main.js"></script>
   <script defer src="js/nawigacja.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- supabase-js 2.120.0 z naszego serwera; integrity = skrót SHA-384 pliku (audyt A1) -->
+  <script defer src="js/vendor/supabase-js-2.120.0.min.js"
+          integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
   <script defer src="js/supabase.js"></script>
   <script defer src="js/auth.js"></script>
 </head>
@@ -60,7 +64,7 @@
     <div class="formularze">
 
       <!-- LOGOWANIE -->
-      <form id="formularz-logowania" class="formularz" aria-labelledby="tytul-logowania">
+      <form id="formularz-logowania" method="post" class="formularz" aria-labelledby="tytul-logowania">
         <h1 id="tytul-logowania">Zaloguj się</h1>
 
         <div class="pole">
@@ -78,7 +82,7 @@
       </form>
 
       <!-- REJESTRACJA (id="rejestracja" – link z nagłówka przewija tutaj) -->
-      <form id="formularz-rejestracji" class="formularz" aria-labelledby="rejestracja">
+      <form id="formularz-rejestracji" method="post" class="formularz" aria-labelledby="rejestracja">
         <h2 id="rejestracja">Załóż konto</h2>
 
         <div class="pole">
@@ -110,7 +114,7 @@
 
       <!-- POTWIERDZENIE KODEM – pokazuje się zamiast rejestracji, po założeniu konta.
            Kod wpisujesz w TEJ przeglądarce, więc nie ma znaczenia, gdzie otworzy się mail. -->
-      <form id="formularz-kodu" class="formularz ukryty" aria-labelledby="tytul-kodu">
+      <form id="formularz-kodu" method="post" class="formularz ukryty" aria-labelledby="tytul-kodu">
         <h2 id="tytul-kodu">Potwierdź e-mail</h2>
         <p class="opis-formularza">Wysłaliśmy Ci maila z kodem. Wpisz go poniżej – nie musisz klikać linku.</p>
 
